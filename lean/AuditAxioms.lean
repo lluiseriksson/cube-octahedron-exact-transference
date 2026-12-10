@@ -1,0 +1,26 @@
+import CubeTransferenceExact
+
+#print axioms CubeTransferenceExact.golden_ratio_quadratic
+#print axioms CubeTransferenceExact.silver_ratio_quadratic
+#print axioms CubeTransferenceExact.z5_isPos_iff
+#print axioms CubeTransferenceExact.z5_isPos_antisym
+#print axioms CubeTransferenceExact.silver_2d_lower_bound
+#print axioms CubeTransferenceExact.det_twoAphi_exact
+#print axioms CubeTransferenceExact.adjugate_twoAphi_exact
+#print axioms CubeTransferenceExact.golden_3d_lower_bound
+#print axioms CubeTransferenceExact.minkowski_3d_index_arithmetic
+#print axioms CubeTransferenceExact.bell_five_patterns_exhaustive
+#print axioms CubeTransferenceExact.residual_sign_symmetries_complete
+#print axioms CubeTransferenceExact.prim_witness_level_sound
+#print axioms CubeTransferenceExact.root_bound_M_exact
+#print axioms CubeTransferenceExact.root_bound_L2_exact
+#print axioms CubeTransferenceExact.dyadic_split_complete
+#print axioms CubeTransferenceExact.multilinear_box_pos
+#print axioms CubeTransferenceExact.sep_affine_minus_abs3_box_pos
+#print axioms CubeTransferenceExact.all_48_orbit_copies_valid
+#print axioms CubeTransferenceExact.farkas_9d_det_positive_on_r0
+#print axioms CubeTransferenceExact.farkas_9d_primal_row_separation
+#print axioms CubeTransferenceExact.farkas_9d_dual_18_signs_preserved
+#print axioms CubeTransferenceExact.dual_polys_9d_match_symbolic
+#print axioms CubeTransferenceExact.all_18_farkas_faces_9d_certified
+#print axioms CubeTransferenceExact.cube_transference_master_pillars

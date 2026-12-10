@@ -1,0 +1,65 @@
+{
+  "theorem": "ll(C_3) = sup_{Lambda} lambda_1(C_3, Lambda) * lambda_1(O_3, Lambda*) = (1 + sqrt(5))/2",
+  "total_leaves": 9785529,
+  "total_splits": 9785519,
+  "max_dyadic_shift": 16,
+  "local_exactness_dimension": 9,
+  "local_exactness_radius": "3/128",
+  "farkas_faces": 18,
+  "canonical_copies": 48,
+  "files": {
+    "canonical_copies.json": {
+      "bytes": 23925,
+      "sha256": "953c66233150853544e25ba2a6739f7552c60c83a2c1bb2ef06d3c393e674469"
+    },
+    "farkas_18_faces_9d.json": {
+      "bytes": 6324,
+      "sha256": "9d6d26c39622b97870b9107ed020be43e80611e0612eb02b63c641283e046f21"
+    },
+    "m1_p0.cert": {
+      "bytes": 8269444,
+      "sha256": "7d9aab96296377708774876bd22f906a15ec129592d903b62e17e91c74a48938"
+    },
+    "m1_p1.cert": {
+      "bytes": 5875453,
+      "sha256": "66da1039aa62aa213533dedce932cb6532bfabd41614cc3f0a3aed0b84dfd622"
+    },
+    "m1_p2.cert": {
+      "bytes": 5935919,
+      "sha256": "b8602140a2089aff6807b147972ad966fb2a17a2d58a8353499c47e71317a6d2"
+    },
+    "m1_p3.cert": {
+      "bytes": 5517239,
+      "sha256": "7e031ef7dcb78066736cd5210fde5b6ffa925838543a765b1166d6895b4f7662"
+    },
+    "m1_p4.cert": {
+      "bytes": 2535358,
+      "sha256": "b217bde00d876950b211787e78272424d9849c872d631c2c372e0b4de3129c9b"
+    },
+    "m2_p0.cert": {
+      "bytes": 95618,
+      "sha256": "3f26ea7db2ea1f0168f039f8fab7fd052a08cfb4d20513f878aee79fdd2c171e"
+    },
+    "m2_p1.cert": {
+      "bytes": 64476,
+      "sha256": "af70b94c7c0bb1c4a1530359c5f24fe48bb8fef9b7166f346e462593ace95ebb"
+    },
+    "m2_p2.cert": {
+      "bytes": 62513,
+      "sha256": "935bbe17066b5ea809dee3e9a7ac8d081c627871376cd6178f3fe7434031590c"
+    },
+    "m2_p3.cert": {
+      "bytes": 70903,
+      "sha256": "7771cac97089a87855e0262a450401eb38c8795448be5f594b7ee43150d81e64"
+    },
+    "m2_p4.cert": {
+      "bytes": 27658,
+      "sha256": "58de3db145c2835e01fd290594caf43fb0ef8994f8a7fca87c331c9e76a2618d"
+    }
+  },
+  "archive": {
+    "name": "all_10_exact_certs.tar.xz",
+    "bytes": 3659012,
+    "sha256": "bccf78a1811096f26d95af0a0cc62b6e677c8e8c5ea9b27b7a5fff7c6fc302f3"
+  }
+}

@@ -1,0 +1,19 @@
+# Uncompressed binary certificates (tracked via certs/all_10_exact_certs.tar.xz)
+certs/*.cert
+# Compiled binaries
+src/verify_exact_c99
+src/emit_cube_cert
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+# Lean build outputs
+lean/.lake/
+# LaTeX build intermediates
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/opus_review_*.json

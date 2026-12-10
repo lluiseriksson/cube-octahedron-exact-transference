@@ -1,0 +1,53 @@
+name: Exact Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-c11-and-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python3 -m pip install pytest
+      - name: Unpack 10 exact dyadic certificate trees (9,785,529 leaves)
+        run: tar -xJf certs/all_10_exact_certs.tar.xz -C certs
+      - name: Build zero-float C11 verifier (-Wall -Wextra -Werror)
+        run: gcc -O3 -std=c11 -Wall -Wextra -Werror src/verify_exact_c99.c -o src/verify_exact_c99
+      - name: Verify all 9,785,529 leaves in exact __int128 Z[sqrt(5)] arithmetic
+        run: ./src/verify_exact_c99
+      - name: Run zero-float adversarial pytest suite (-W error)
+        run: pytest -v -W error tests/test_cube_transference.py
+
+  verify-lean-436:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build standalone Init-only Lean 4.36.0 formalization and independent verifier (-DwarningAsError=true)
+        run: |
+          cd lean
+          lake build CubeTransferenceExact verify_certs
+      - name: Audit axioms (assert 0 sorryAx and 0 Lean.ofReduceBool)
+        run: |
+          cd lean
+          OUT=$(lake env lean -DwarningAsError=true AuditAxioms.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -qE "sorryAx|ofReduceBool"; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi
+      - name: Cross-check independent arbitrary-precision Lean 4 verifier on Mode-2 certificate
+        run: |
+          tar -xJf certs/all_10_exact_certs.tar.xz -C certs m2_p4.cert
+          cd lean
+          .lake/build/bin/verify_certs --single 2 4 ../certs/m2_p4.cert

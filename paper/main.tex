@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\llconst}{ll}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Oh}{O_h}
+\newcommand{\vphi}{\varphi}
+
+\title{\textbf{The Exact 3D Cube--Octahedron Polar Transference Constant\\Is the Golden Ratio: Global Proof, Uniqueness, and Zero-Float Certification}}
+
+\author{Llu\'{\i}s Eriksson\\
+\small Independent Researcher (\href{https://orcid.org/0009-0006-7452-2409}{ORCID: 0009-0006-7452-2409})\\
+\small \texttt{airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an origin-symmetric convex body $K \subset \R^d$ with polar dual $K^\circ = \{y \in \R^d : \langle x, y \rangle \le 1\ \forall x \in K\}$, the polar transference (or generalized Berg\'e--Martinet) constant is
+\[
+\llconst(K) \;:=\; \sup_{\Lambda \subset \R^d} \lambda_1(K, \Lambda)\,\lambda_1(K^\circ, \Lambda^*),
+\]
+where the supremum ranges over all full-rank lattices $\Lambda \subset \R^d$ and $\Lambda^*$ denotes the dual lattice. While the Euclidean ball value $\llconst(B_2^3) = \sqrt{3/2}$ is classical, the exact polar transference constant of the three-dimensional unit cube $C_3 = [-1,1]^3$ and its dual octahedron $O_3 = C_3^\circ = \{\|x\|_1 \le 1\}$ has remained open.
+
+We prove that the exact value is the golden ratio:
+\[
+\llconst(C_3) \;=\; \llconst(O_3) \;=\; \vphi \;=\; \frac{1 + \sqrt{5}}{2} \;\approx\; 1.618033988749895,
+\]
+and that equality holds \emph{if and only if} $\Lambda$ is equivalent, up to positive scaling and signed coordinate permutations in the hyperoctahedral group $\Oh$, to the unique extremal \emph{Golden-Ratio Lattice} $\Lambda_\vphi = A_\vphi \Z^3$, where
+\[
+A_\vphi \;=\;
+\begin{pmatrix}
+1 & -\vphi^{-1} & -1 \\
+\vphi^{-1} & 1 & \vphi^{-2} \\
+0 & -\vphi^{-2} & \vphi^{-1}
+\end{pmatrix},
+\qquad \det(A_\vphi) \;=\; \sqrt{5} - 1 \;=\; 2\vphi^{-1}.
+\]
+The extremizer $\Lambda_\vphi$ achieves $\lambda_1(C_3, \Lambda_\vphi) = 1$ with 12 primal contacts in the strict relative interiors of the six facets of $C_3$ (six of which are vertices of a regular icosahedron inscribed in $C_3$) and $\lambda_1(O_3, \Lambda_\vphi^*) = \vphi$ with 12 dual contacts on $\partial(\vphi O_3)$ enjoying an exact $C_3$ cyclic symmetry. We also give a complete self-contained proof of the 2D companion $\llconst(C_2) = (1+\sqrt{2})/2$ via the Silver-Ratio lattice, completing the quadratic progression $\llconst(C_d) \in \{1,\, (1+\sqrt{2})/2,\, (1+\sqrt{5})/2\}$ for $d = 1, 2, 3$. Combined with Minkowski's first theorem and the 3D Mahler volume theorem of Iriyeh and Shibata (2020), our result establishes the tight universal 3D bracket
+\[
+\vphi \;\approx\; 1.618034 \;\le\; \llconst(3) \;\le\; 6^{1/3} \;\approx\; 1.817121,
+\]
+and yields an exact Mahler-volume exclusion threshold: every 3D origin-symmetric convex body $K$ with $\vol(K)\vol(K^\circ) > 64/\vphi^3 = 64\sqrt{5}-128 \approx 15.10835$ strictly satisfies $\llconst(K) < \vphi$.
+
+Our global proof of $\llconst(C_3) = \vphi$ is completely elementary---using only Minkowski's 1896 first and second theorems and Minkowski's 3D successive-minima index theorem ($I_V \in \{1,2\}$), with no reliance on the 3D Mahler conjecture. The global search over the resulting $2 \times 5 = 10$ canonical 8D domains is closed by a 9,785,529-leaf dyadic proof tree (3.49~MB compressed) verified in 100\% zero-float arithmetic by \emph{two completely independent implementations}---a standalone C11 \texttt{\_\_int128} verifier and a compiled arbitrary-precision Lean~4.36.0 \texttt{Int} verifier---coupled with 18 exact unscaled 9D $\Q(\sqrt{5})$ Farkas local-uniqueness certificates on $\|\delta\|_\infty \le 3/128$ (given explicitly in Appendix~A) and a standalone \texttt{Init}-only Lean~4.36.0 formalization of all 24 core structural, symmetry, multilinear/separately-concave, orbit, and local-exactness theorems (zero \texttt{sorryAx}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Transference theorems in the geometry of numbers link the shortest nonzero vectors of a full-rank lattice $\Lambda \subset \R^d$ with respect to an origin-symmetric convex body $K$ to those of the dual lattice $\Lambda^* = \{y \in \R^d : \langle x, y \rangle \in \Z\ \forall x \in \Lambda\}$ with respect to the polar body $K^\circ = \{y \in \R^d : \langle x, y \rangle \le 1\ \forall x \in K\}$. Let $\lambda_1(K, \Lambda) \le \lambda_2(K, \Lambda) \le \dots \le \lambda_d(K, \Lambda)$ denote the successive minima of $K$ with respect to $\Lambda$,
+\[
+\lambda_i(K, \Lambda) \;:=\; \inf\bigl\{t > 0 : \dim \operatorname{span}(tK \cap \Lambda) \ge i\bigr\}.
+\]
+The \emph{polar transference constant} (or generalized Berg\'e--Martinet invariant~\cite{Mahler1939,BergeMartinet1989,ConwaySloane1994}) of $K$ is
+\begin{equation}\label{eq:ll-def}
+\llconst(K) \;:=\; \sup_{\Lambda \subset \R^d} \lambda_1(K, \Lambda)\,\lambda_1(K^\circ, \Lambda^*),
+\end{equation}
+and the universal $d$-dimensional constant over all origin-symmetric convex bodies is $\llconst(d) := \sup_{K} \llconst(K)$. Because $\lambda_1(TK, T\Lambda) = \lambda_1(K, \Lambda)$ and $\lambda_1((TK)^\circ, (T\Lambda)^*) = \lambda_1(K^\circ, \Lambda^*)$ for every $T \in \GL_d(\R)$, the invariant $\llconst(K)$ is $\GL_d(\R)$-invariant and self-dual: $\llconst(K) = \llconst(K^\circ)$.
+
+Mahler~\cite{Mahler1939} proved the classical transference inequality $\lambda_1(K, \Lambda)\,\lambda_d(K^\circ, \Lambda^*) \le d!$ (which immediately implies $\llconst(K) \le d!$ since $\lambda_1 \le \lambda_d$), and Minkowski's first theorem~\cite{Minkowski1896} applied to both $(K, \Lambda)$ and $(K^\circ, \Lambda^*)$ ties $\llconst(K)$ directly to the \emph{Mahler volume} $\mathcal{P}(K) := \vol(K)\vol(K^\circ)$ via
+\begin{equation}\label{eq:mink-mahler}
+\llconst(K) \;\le\; \frac{4}{\mathcal{P}(K)^{1/d}}.
+\end{equation}
+Banaszczyk~\cite{Banaszczyk1993} established the landmark asymptotic bound $\llconst(B_2^d) \le d$ for Euclidean balls and extended transference inequalities to general origin-symmetric convex bodies~\cite{Banaszczyk1996}. In low dimensions, exact values for Euclidean balls are classical: $\llconst(B_2^2) = \sqrt{4/3}$ via the hexagonal lattice $A_2$, and $\llconst(B_2^3) = \sqrt{3/2}$ via the dual pair $A_3/A_3^*$~\cite{BergeMartinet1989,ConwaySloane1994}. In dimension $d = 3$, related extremal lattice-width and hollow-body questions have been intensively studied~\cite{CodenottiSantos2020,ACMS2021}, and Iriyeh and Shibata~\cite{IriyehShibata2020} proved Mahler's 3D symmetric volume-product conjecture $\mathcal{P}(K) \ge \frac{32}{3}$ (attained by cubes and octahedra), which via \eqref{eq:mink-mahler} yields the universal upper bound $\llconst(3) \le 6^{1/3} \approx 1.817121$. Yet for the canonical $\ell_\infty/\ell_1$ polar pair---the unit cube $C_3 = [-1,1]^3$ and cross-polytope (octahedron) $O_3 = C_3^\circ = \{x \in \R^3 : \|x\|_1 \le 1\}$---neither the exact value of $\llconst(C_3)$ nor its extremal lattice has previously been established.
+
+We resolve the exact 3D cube--octahedron polar transference problem completely, including global uniqueness and quantitative linear isolation.
+
+\begin{theorem}[Exact 3D Cube--Octahedron Polar Transference and Uniqueness]\label{thm:main}
+Let $C_3 = [-1,1]^3$ and $O_3 = C_3^\circ = \{x \in \R^3 : \|x\|_1 \le 1\}$. Then
+\begin{equation}\label{eq:main-val}
+\llconst(C_3) \;=\; \llconst(O_3) \;=\; \sup_{\Lambda \subset \R^3} \lambda_1(C_3, \Lambda)\,\lambda_1(O_3, \Lambda^*) \;=\; \vphi \;=\; \frac{1+\sqrt{5}}{2}.
+\end{equation}
+Moreover, equality $\lambda_1(C_3, \Lambda)\,\lambda_1(O_3, \Lambda^*) = \vphi$ holds if and only if $\Lambda = s\,P\,\Lambda_\vphi$ for some scalar $s > 0$ and signed coordinate permutation matrix $P \in \Oh$ (the hyperoctahedral group of order $48$), where $\Lambda_\vphi = A_\vphi \Z^3$ is the \emph{Golden-Ratio Lattice} generated by
+\begin{equation}\label{eq:Aphi}
+A_\vphi \;=\;
+\begin{pmatrix}
+1 & -\vphi^{-1} & -1 \\
+\vphi^{-1} & 1 & \vphi^{-2} \\
+0 & -\vphi^{-2} & \vphi^{-1}
+\end{pmatrix}
+\;=\; \frac{1}{2}
+\begin{pmatrix}
+2 & 1-\sqrt{5} & -2 \\
+\sqrt{5}-1 & 2 & 3-\sqrt{5} \\
+0 & \sqrt{5}-3 & \sqrt{5}-1
+\end{pmatrix}.
+\end{equation}
+\end{theorem}
+
+For completeness, we also give a self-contained proof and exact $\Q(\sqrt{2})$ certification of the 2D companion.
+
+\begin{theorem}[2D Square--Diamond Companion]\label{thm:2d}
+For $C_2 = [-1,1]^2$ and $O_2 = C_2^\circ$, the exact polar transference constant is
+\begin{equation}\label{eq:2d-val}
+\llconst(C_2) \;=\; \frac{1 + \sqrt{2}}{2} \;\approx\; 1.207106781186548,
+\end{equation}
+attained by the Silver-Ratio lattice $\Lambda_{\sqrt{2}} = A_{\sqrt{2}}\Z^2$ with
+\[
+A_{\sqrt{2}} \;=\;
+\begin{pmatrix}
+1 & 1 - \sqrt{2} \\
+\sqrt{2} - 1 & 1
+\end{pmatrix}, \qquad \det(A_{\sqrt{2}}) = 4 - 2\sqrt{2},
+\]
+which achieves $\lambda_1(C_2, \Lambda_{\sqrt{2}}) = 1$ (4 primal contacts) and $\lambda_1(O_2, \Lambda_{\sqrt{2}}^*) = \frac{1+\sqrt{2}}{2}$ (4 dual contacts).
+\end{theorem}
+
+Together with $\llconst(C_1) = 1$, Theorems~\ref{thm:main} and~\ref{thm:2d} complete the exact quadratic progression
+\[
+\llconst(C_1) = 1, \qquad \llconst(C_2) = \frac{1+\sqrt{2}}{2} \approx 1.2071, \qquad \llconst(C_3) = \frac{1+\sqrt{5}}{2} \approx 1.6180.
+\]
+
+\begin{corollary}[Universal 3D Bracket and Mahler-Volume Exclusion]\label{cor:ll3}
+Over all origin-symmetric convex bodies $K \subset \R^3$,
+\[
+\vphi \;\approx\; 1.618034 \;\le\; \llconst(3) \;\le\; 6^{1/3} \;\approx\; 1.817121,
+\]
+where the lower bound follows from \Cref{thm:main} and the upper bound follows from \eqref{eq:mink-mahler} and the 3D Mahler volume theorem $\mathcal{P}(K) \ge \frac{32}{3}$~\cite{IriyehShibata2020}. Furthermore, every origin-symmetric body $K \subset \R^3$ satisfying
+\[
+\mathcal{P}(K) \;=\; \vol(K)\vol(K^\circ) \;>\; \frac{64}{\vphi^3} \;=\; 64\sqrt{5} - 128 \;\approx\; 15.108350
+\]
+strictly satisfies $\llconst(K) < \vphi$. In particular, $\llconst(C_3) = \vphi$ strictly exceeds $\llconst(B_2^3) = \sqrt{3/2} \approx 1.2247$ and the classical $A_3/A_3^*$ rhombic dodecahedron value $3/2 = 1.5$.
+\end{corollary}
+
+\subsection*{Proof Architecture}
+Our proof of \Cref{thm:main} proceeds through five elementary, machine-verifiable stages:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Algebraic Lower Bound (\Cref{sec:witness}):} Over $\Q(\sqrt{5})$, the infinite-domain bounds $\|A_\vphi^{-1}\|_\infty = 3\vphi^{-1} < 2$ and $\vphi\|A_\vphi\|_{\max} = \vphi < 2$ reduce $\Z^3 \setminus \{0\}$ to $\{-1,0,1\}^3 \setminus \{0\}$, certifying $\lambda_1(C_3, \Lambda_\vphi) = 1$ and $\lambda_1(O_3, \Lambda_\vphi^*) = \vphi$.
+\item \textbf{Elementary Reduction to 10 Compact 8D Domains (\Cref{sec:reduction}):} Using only Minkowski's 1896 first and second theorems and a 10-line proof of Minkowski's 3D successive-minima index theorem ($I_V \in \{1, 2\}$), every candidate lattice with $\lambda_1(C_3, \Lambda) = 1$ and $\lambda_1(O_3, \Lambda^*) \ge \vphi$ is reduced to one of $2 \times B_3 = 10$ canonical compact 8D dyadic boxes (\texttt{mode} $\in \{1,2\}$, Bell-number pattern \texttt{pat} $\in \{0,1,2,3,4\}$), with explicit generating matrices for all residual $\Oh \times \{\pm 1\}^3$ sign/order normalizations.
+\item \textbf{Exact 18-Face Unscaled 9D $\Q(\sqrt{5})$ Farkas Local Uniqueness (\Cref{sec:farkas}):} On the unscaled 9D perturbation cube $M = A_\vphi + \delta$ with $\|\delta\|_\infty \le r_0 = \frac{3}{128}$, where $\lambda_1(C_3, M\Z^3) \ge 1$ and $\lambda_1(O_3, M^{-T}\Z^3) \ge \vphi$ hold simultaneously without rescaling, we certify strict sign preservation of $\det(A_\vphi + \delta)$ (exact lower bound $\frac{17527\sqrt{5}}{16384} - \frac{1373329}{1048576} \approx 1.082355 > 0$) and all 18 active dual cofactors, and construct 18 exact rational Farkas certificates (denominator $1024$, printed in full in Appendix~A) proving $\delta = 0$ is the unique feasible point (min margin $+0.121012 > 0$, $r_{\max} = 0.026617 > 0.023438 = \frac{3}{128}$).
+\item \textbf{Zero-Float $\Z[\sqrt{5}]$ Branch-and-Bound Certification (\Cref{sec:bnb}):} All 10 root boxes are covered by exact dyadic bisection trees totaling 9,785,529 leaves (3.49~MB compressed), where every leaf is certified without a single floating-point operation via multilinear and separately-concave corner evaluation and exact pullback $\|P^{-1} B U^{-1} - A_\vphi\|_\infty < \frac{3}{128}$ into one of the 48 canonical $\Oh \times \GL_3(\Z)$ copies of $A_\vphi$.
+\item \textbf{Dual Independent Replay and Lean~4.36.0 Formalization (\Cref{sec:lean}):} All 24 core structural, symmetry, multilinear/separately-concave, orbit, and 18-face 9D Farkas theorems are formally verified in standalone \texttt{Init}-only Lean~4.36.0 (zero \texttt{sorryAx}, zero \texttt{native\_decide}). Moreover, \emph{all 9,785,529 leaves across all 10 trees} are independently replayed both by a standalone C11 \texttt{\_\_int128} verifier and by a compiled arbitrary-precision Lean~4 \texttt{Int} executable (\path{lean/VerifyCerts.lean}), alongside a pure-Python \texttt{int} Mode-2 replayer and an adversarial \texttt{pytest} suite.
+\end{enumerate}
+
+\section{The Golden-Ratio Lattice and Exact Lower Bounds (\texorpdfstring{$d=2,3$}{d=2,3})}\label{sec:witness}
+
+Let $\vphi = \frac{1+\sqrt{5}}{2}$, so $\vphi^2 = \vphi + 1$, $\vphi^{-1} = \vphi - 1 = \frac{\sqrt{5}-1}{2}$, and $\vphi^{-2} = 2 - \vphi = \frac{3-\sqrt{5}}{2}$. All entries of $A_\vphi$, its cofactor matrix $\cof(A_\vphi)$, and its inverse $A_\vphi^{-1}$ lie in $\Q(\sqrt{5})$.
+
+\begin{lemma}[Exact Algebraic Structure of $A_\vphi$]\label{lem:aphi-algebra}
+For $A_\vphi$ in \eqref{eq:Aphi}, we have $\det(A_\vphi) = \sqrt{5} - 1 = 2\vphi^{-1} > 0$, and
+\begin{equation}\label{eq:Aphi-inv}
+A_\vphi^{-1} \;=\; \frac{1}{2}
+\begin{pmatrix}
+2\vphi^{-1} & 2\vphi^{-1} & 2\vphi^{-1} \\
+-\vphi^{-1} & 1 & -\vphi \\
+-\vphi^{-2} & \vphi^{-1} & \sqrt{5}
+\end{pmatrix},
+\qquad
+A_\vphi^{-T} \;=\; \frac{1}{2}
+\begin{pmatrix}
+2\vphi^{-1} & -\vphi^{-1} & -\vphi^{-2} \\
+2\vphi^{-1} & 1 & \vphi^{-1} \\
+2\vphi^{-1} & -\vphi & \sqrt{5}
+\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct multiplication over $\Z[\sqrt{5}]$ verifies $(2A_\vphi)\cdot \cof(2A_\vphi)^T = 8(\sqrt{5}-1) I_3$, whence $\det(A_\vphi) = \sqrt{5} - 1$ and $A_\vphi^{-1} = \cof(A_\vphi)^T / (\sqrt{5}-1)$ equals \eqref{eq:Aphi-inv}. Both identities are kernel-verified in Lean~4.36.0 (\texttt{det\_twoAphi\_exact}, \texttt{adjugate\_twoAphi\_exact}). Furthermore, letting $R = \begin{psmallmatrix}0&0&1\\1&0&0\\0&1&0\end{psmallmatrix} \in \Oh$ be the cyclic coordinate shift $(x_1, x_2, x_3) \mapsto (x_3, x_1, x_2)$, direct multiplication confirms $R A_\vphi = A_\vphi U_R$ with $U_R = \begin{psmallmatrix}1&0&0\\0&-1&-1\\1&1&0\end{psmallmatrix} \in \mathrm{SL}_3(\Z)$ ($R^3 = U_R^3 = I_3$), proving that $\Lambda_\vphi$ and $\Lambda_\vphi^*$ are strictly invariant under the cyclic group $C_3 = \langle R \rangle \subset \Oh$.
+\end{proof}
+
+\begin{proposition}[Exact 3D Lower Bound $\llconst(C_3) \ge \vphi$]\label{prop:3d-lb}
+The Golden-Ratio lattice $\Lambda_\vphi = A_\vphi\Z^3$ satisfies $\lambda_1(C_3, \Lambda_\vphi) = 1$ (with exactly 12 shortest vectors, i.e., 6 antipodal pairs) and $\lambda_1(O_3, \Lambda_\vphi^*) = \vphi$ (with exactly 12 shortest dual vectors, i.e., 6 antipodal pairs). Consequently, $\llconst(C_3) \ge \vphi$.
+\end{proposition}
+
+\begin{proof}
+We first reduce $\Z^3 \setminus \{0\}$ to the finite cube $\{-1,0,1\}^3 \setminus \{0\}$ via exact operator-norm bounds.
+
+\emph{Primal infinite-domain reduction.} If $z \in \Z^3$ satisfies $\|A_\vphi z\|_\infty < 1$, then for every $i \in \{1,2,3\}$,
+\[
+|z_i| \;=\; \bigl|(A_\vphi^{-1}(A_\vphi z))_i\bigr| \;\le\; \sum_{j=1}^3 |(A_\vphi^{-1})_{i,j}|\cdot \|A_\vphi z\|_\infty \;<\; \|A_\vphi^{-1}\|_\infty.
+\]
+From \eqref{eq:Aphi-inv}, the three row $\ell_1$-norms of $A_\vphi^{-1}$ are
+\begin{align*}
+\text{Row } 1:&\quad \vphi^{-1} + \vphi^{-1} + \vphi^{-1} \;=\; 3\vphi^{-1} \;=\; \tfrac{3\sqrt{5}-3}{2} \;\approx\; 1.8541 < 2, \\
+\text{Row } 2:&\quad \tfrac{1}{2}\bigl(\vphi^{-1} + 1 + \vphi\bigr) \;=\; \vphi \;\approx\; 1.6180 < 2, \\
+\text{Row } 3:&\quad \tfrac{1}{2}\bigl(\vphi^{-2} + \vphi^{-1} + \sqrt{5}\bigr) \;=\; \tfrac{1+\sqrt{5}}{2} \;=\; \vphi \;\approx\; 1.6180 < 2,
+\end{align*}
+since $(3\sqrt{5})^2 = 45 < 49 = 7^2$ and $5 < 9$. Because $z_i \in \Z$, we conclude $|z_i| \le 1$, so $z \in \{-1,0,1\}^3 \setminus \{0\}$.
+
+\emph{Dual infinite-domain reduction.} If $w \in \Z^3$ satisfies $\|A_\vphi^{-T} w\|_1 < \vphi$, then for every $i \in \{1,2,3\}$,
+\[
+|w_i| \;=\; \bigl|\langle A_\vphi e_i,\, A_\vphi^{-T} w \rangle\bigr| \;\le\; \|A_\vphi e_i\|_\infty \,\|A_\vphi^{-T} w\|_1 \;<\; 1 \cdot \vphi \;=\; \vphi \;<\; 2,
+\]
+since every entry of $A_\vphi$ has absolute value at most $1$. Thus $w \in \{-1,0,1\}^3 \setminus \{0\}$.
+
+\emph{Exhaustive finite check.} Evaluating $\|A_\vphi z\|_\infty$ and $\|A_\vphi^{-T} w\|_1$ over all $13$ antipodal pairs in $\{-1,0,1\}^3 \setminus \{0\}$ in exact $\Q(\sqrt{5})$ arithmetic (kernel-verified in Lean~4.36.0 as \texttt{golden\_3d\_lower\_bound}) yields $\|A_\vphi z\|_\infty \ge 1$ and $\|A_\vphi^{-T} w\|_1 \ge \vphi$ for every nonzero integer vector, with equality at precisely the six primal pairs and six dual pairs listed in \Cref{tab:contacts}. By the $C_3$ invariance $R A_\vphi = A_\vphi U_R$ proved in \Cref{lem:aphi-algebra}, both contact sets decompose into two $C_3$-orbits. In particular, the first primal orbit $\pm(1,\vphi^{-1},0), \pm(0,1,\vphi^{-1}), \pm(\vphi^{-1},0,1)$ is a subset of the 12 vertices $\pm(1,\pm\vphi^{-1},0), \pm(0,1,\pm\vphi^{-1}), \pm(\pm\vphi^{-1},0,1)$ of a regular icosahedron inscribed in $C_3$ (every adjacent pair lies at squared Euclidean distance $1 + (1-\vphi^{-1})^2 + \vphi^{-2} = 4\vphi^{-2} = (2\vphi^{-1})^2$).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact $\Q(\sqrt{5})$ coordinates of all 6 antipodal primal contact pairs ($\|A_\vphi z\|_\infty = 1$) and all 6 antipodal dual contact pairs ($\|A_\vphi^{-T} w\|_1 = \vphi$) of the Golden-Ratio lattice $\Lambda_\vphi$. Both contact sets partition into two $C_3$-cyclic orbits; the first primal orbit $\pm(1,\vphi^{-1},0)$ consists of 6 vertices of a regular icosahedron inscribed in $C_3$, and all 12 primal contacts lie in the strict relative interiors of the six facets of $C_3$ (two per facet).}
+\label{tab:contacts}
+\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+Primal $z \in \Z^3$ & $A_\vphi z \in \partial C_3$ ($\|\cdot\|_\infty = 1$) & Dual $w \in \Z^3$ & $A_\vphi^{-T} w \in \partial(\vphi O_3)$ ($\|\cdot\|_1 = \vphi$) \\
+\midrule
+$(1, 0, 0)$  & $(1,\, \vphi^{-1},\, 0)$              & $(0, 0, 1)$   & $\tfrac{1}{2}(-\vphi^{-2},\, \vphi^{-1},\, \sqrt{5})$ \\
+$(1, 0, 1)$  & $(0,\, 1,\, \vphi^{-1})$              & $(1, 1, 0)$   & $\tfrac{1}{2}(\vphi^{-1},\, \sqrt{5},\, -\vphi^{-2})$ \\
+$(1, -1, 1)$ & $(\vphi^{-1},\, 0,\, 1)$              & $(1, -1, -1)$ & $\tfrac{1}{2}(\sqrt{5},\, -\vphi^{-2},\, \vphi^{-1})$ \\
+\addlinespace[3pt]
+$(0, 0, 1)$  & $(-1,\, \vphi^{-2},\, \vphi^{-1})$    & $(0, 1, 0)$   & $\tfrac{1}{2}(-\vphi^{-1},\, 1,\, -\vphi)$ \\
+$(0, 1, 0)$  & $(-\vphi^{-1},\, 1,\, -\vphi^{-2})$   & $(0, 1, 1)$   & $\tfrac{1}{2}(-1,\, \vphi,\, \vphi^{-1})$ \\
+$(0, 1, -1)$ & $(\vphi^{-2},\, \vphi^{-1},\, -1)$    & $(1, 0, -1)$  & $\tfrac{1}{2}(\vphi,\, \vphi^{-1},\, -1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_golden_lattice_geometry.pdf}
+\caption{Geometry of the unique extremal Golden-Ratio lattice $\Lambda_\vphi$. (a)~Primal lattice $\Lambda_\vphi$ with basis $a_1, a_2, a_3$ and all 12 primal contacts on $\partial C_3$. (b)~Dual lattice $\Lambda_\vphi^*$ with all 12 dual contacts on $\partial(\vphi O_3)$. (c)~Exact dimension progression $\llconst(C_d) \in \{1,\, (1+\sqrt{2})/2,\, (1+\sqrt{5})/2\}$ for $d=1,2,3$ compared against Euclidean balls $\llconst(B_2^d)$ and the $A_3/A_3^*$ rhombic dodecahedron ($1.5$).}
+\label{fig:geometry}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2d}]
+\emph{Lower bound.} For $A_{\sqrt{2}} = \begin{pmatrix} 1 & 1-\sqrt{2} \\ \sqrt{2}-1 & 1 \end{pmatrix}$, we have $\det(A_{\sqrt{2}}) = 4 - 2\sqrt{2}$ and $A_{\sqrt{2}}^{-1} = \frac{1}{4-2\sqrt{2}}\begin{pmatrix} 1 & \sqrt{2}-1 \\ 1-\sqrt{2} & 1 \end{pmatrix}$, whose two row $\ell_1$-norms both equal $\frac{\sqrt{2}}{4-2\sqrt{2}} = \frac{1+\sqrt{2}}{2} < 2$. Likewise $\frac{1+\sqrt{2}}{2}\|A_{\sqrt{2}}\|_{\max} = \frac{1+\sqrt{2}}{2} < 2$. Evaluating all four antipodal pairs in $\{-1,0,1\}^2 \setminus \{0\}$ over $\Q(\sqrt{2})$ (kernel-verified in Lean~4.36.0 as \texttt{silver\_2d\_lower\_bound}) yields $\lambda_1(C_2, \Lambda_{\sqrt{2}}) = 1$ and $\lambda_1(O_2, \Lambda_{\sqrt{2}}^*) = \frac{1+\sqrt{2}}{2}$.
+
+\emph{Upper bound.} Let $\Lambda \subset \R^2$ be normalized to $\lambda_1(C_2, \Lambda) = 1$, with successive-minima basis $V = [v_1, v_2]$ (in $d = 2$, successive minima always form a basis, $I_V = 1$). By $\Oh(2)$ symmetry and $v_1 \in \partial C_2$, write $v_1 = (1, a)^T$ with $0 \le a \le 1$, and $v_2 = (b, c)^T$ with $\|v_2\|_\infty = \lambda_2 \ge 1$ and $D := \det(V) = c - ab > 0$. The dual basis $V^{-T} = D^{-1}\begin{pmatrix} c & -a \\ -b & 1 \end{pmatrix}$ has columns $u_1 = D^{-1}(c, -b)^T$ and $u_2 = D^{-1}(-a, 1)^T$, so
+\[
+\lambda_1(O_2, \Lambda^*) \;\le\; \min\bigl(\|u_1\|_1,\, \|u_2\|_1\bigr) \;=\; \frac{\min(|b| + |c|,\, 1 + a)}{c - ab}.
+\]
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case 1: $|c| = \lambda_2$.} Since $D = c - ab > 0$ and $|ab| \le a\lambda_2 \le \lambda_2$, we cannot have $c = -\lambda_2$ (which gives $c - ab \le -\lambda_2 + \lambda_2 = 0$), so $c = +\lambda_2$. If $a = 0$, then $D = \lambda_2 \ge 1$ and $\|u_2\|_1 = 1/\lambda_2 \le 1 < \frac{1+\sqrt{2}}{2}$. Suppose $a > 0$. If $b > 0$, then since $0 < b \le \lambda_2$ and $1 \le \lambda_2$, we have $-\lambda_2 < b - 1 < \lambda_2$ (specifically, $b - 1 \le \lambda_2 - 1 < \lambda_2$ and $1 - b < 1 \le \lambda_2$), while $0 \le \lambda_2 - a < \lambda_2$; hence $\|v_2 - v_1\|_\infty = \max(|b-1|, |\lambda_2 - a|) < \lambda_2$, contradicting the definition of $\lambda_2$ (as $v_2 - v_1 \notin \R v_1$). Thus necessarily $b \le 0$. Setting $x := -b/\lambda_2 \in [0, 1]$, we have $D = \lambda_2(1 + ax)$ and
+\[
+\lambda_1(O_2, \Lambda^*) \;\le\; \min\!\left(\frac{1 + x}{1 + ax},\; \frac{1 + a}{\lambda_2(1 + ax)}\right) \;\le\; \min\!\left(\frac{1 + x}{1 + ax},\; \frac{1 + a}{1 + ax}\right).
+\]
+For fixed $a \in [0, 1]$, $\frac{1+x}{1+ax}$ is nondecreasing in $x$ while $\frac{1+a}{1+ax}$ is nonincreasing in $x$, so the minimum is maximized at $x = a$, where it equals $\frac{1+a}{1+a^2}$. On $[0, 1]$, $\frac{d}{da}\bigl(\frac{1+a}{1+a^2}\bigr) = \frac{1 - 2a - a^2}{(1+a^2)^2} = 0$ has unique root $a = \sqrt{2} - 1$, yielding $\frac{1+(\sqrt{2}-1)}{1+(\sqrt{2}-1)^2} = \frac{1+\sqrt{2}}{2}$.
+\item \emph{Case 2: $|b| = \lambda_2$ and $|c| \le \lambda_2$.} If $b = +\lambda_2$, then $D = c - a\lambda_2 > 0$ forces $c > a\lambda_2 \ge 0$, so $\|v_2 - v_1\|_\infty = \max(\lambda_2 - 1, |c-a|) < \lambda_2$ (since $0 \le c - a < \lambda_2$ and $a - c \le a \le 1 \le \lambda_2$, with equality only when $c = 0$ and $a = 1$, which gives $D \le 0$), contradicting $\lambda_2$. Hence $b = -\lambda_2$ and $D = c + a\lambda_2 > 0$. If $c < 0$, then $D = a\lambda_2 - |c| > 0$ forces $|c| < a\lambda_2 \le \lambda_2$ and $\|v_2 + v_1\|_\infty = \max(\lambda_2 - 1, |a - |c||) < \lambda_2$, again contradicting $\lambda_2$. Thus $c \ge 0$. Moreover, $\|v_2 + v_1\|_\infty = \max(\lambda_2 - 1, c + a) \ge \lambda_2$ forces $c + a \ge \lambda_2$. Setting $t := \lambda_2 - 1 \ge 0$ and $s := c + a - \lambda_2 \ge 0$, we obtain $D = c + a\lambda_2 = 1 + s + (1+a)t$ and $u_1 - u_2 = D^{-1}(c + a,\, \lambda_2 - 1)^T$ with $\|u_1 - u_2\|_1 = (1 + s + 2t)/D$. Since $0 \le a \le 1$, both fractions in
+\[
+\lambda_1(O_2, \Lambda^*) \;\le\; \min\bigl(\|u_2\|_1,\, \|u_1 - u_2\|_1\bigr) \;=\; \min\!\left(\frac{1+a}{1 + s + (1+a)t},\; 1 + \frac{(1-a)t}{1 + s + (1+a)t}\right)
+\]
+are nonincreasing in $s \ge 0$, so their minimum is bounded above by its value at $s = 0$. At $s = 0$, the first fraction is nonincreasing in $t \ge 0$ and the second is nondecreasing in $t \ge 0$, so their minimum is maximized where $1 + a = 1 + 2t$, i.e., $t = a/2$, yielding
+\[
+\lambda_1(O_2, \Lambda^*) \;\le\; \frac{2(1+a)}{2 + a + a^2} \;\le\; \frac{2 + 4\sqrt{2}}{7} \;\approx\; 1.0938 \;<\; \frac{1+\sqrt{2}}{2}
+\]
+(attaining its maximum on $[0,1]$ at $a = \sqrt{2} - 1$). Combining Cases~1 and~2 proves $\llconst(C_2) = (1+\sqrt{2})/2$.
+\end{itemize}
+\end{proof}
+
+\section{Elementary Reduction to 10 Compact 8D Domains}\label{sec:reduction}
+
+We now reduce the global supremum in \eqref{eq:main-val} over all lattices $\Lambda \subset \R^3$ to ten explicit, compact 8-dimensional dyadic boxes, using only Minkowski's 1896 theorems and elementary linear algebra.
+
+By positive scaling invariance, assume without loss of generality that $\lambda_1(C_3, \Lambda) = 1$, and suppose $\Lambda$ is a candidate lattice satisfying
+\begin{equation}\label{eq:candidate}
+\lambda_1(C_3, \Lambda) = 1, \qquad \lambda_1(O_3, \Lambda^*) \ge \vphi.
+\end{equation}
+Let $v_1, v_2, v_3 \in \Lambda$ be linearly independent vectors attaining the successive minima $1 = \lambda_1 \le \lambda_2 \le \lambda_3$ of $C_3$ with respect to $\Lambda$, so $\|v_1\|_\infty = 1$, $\|v_2\|_\infty = \lambda_2$, and $\|v_3\|_\infty = \lambda_3$. Let $V = [v_1, v_2, v_3] \in \GL_3(\R)$ be the matrix with columns $v_1, v_2, v_3$, and let $I_V := [\Lambda : V\Z^3] = |\det(V)| / \det(\Lambda) \in \Z_{\ge 1}$ denote the sublattice index.
+
+\begin{lemma}[Minkowski's 3D Successive-Minima Index Theorem]\label{lem:index}
+For any origin-symmetric convex body $K \subset \R^3$ and any full-rank lattice $\Lambda \subset \R^3$, there exists a successive-minima triple $V = [v_1, v_2, v_3]$ whose index $I_V = [\Lambda : V\Z^3]$ satisfies $I_V \in \{1, 2\}$. Moreover:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $I_V = 1$ (\texttt{mode = 1}), then $\Lambda = V\Z^3$ and $\Lambda^* = V^{-T}\Z^3$.
+\item If $I_V = 2$ (\texttt{mode = 2}), then $\Lambda = V\bigl(\Z^3 + \frac{1}{2}(1,1,1)^T\Z\bigr)$ and $\Lambda^* = V^{-T} L_{\mathrm{even}}$, where $L_{\mathrm{even}} = \{z \in \Z^3 : z_1 + z_2 + z_3 \equiv 0 \pmod 2\}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Choose a successive-minima triple $V = [v_1, v_2, v_3]$ minimizing the index $I_V = [\Lambda : V\Z^3]$. First, $v_1$ is primitive in $\Lambda$ (otherwise $v_1/m \in \Lambda$ has strictly smaller norm). Second, $\{v_1, v_2\}$ is a basis of the 2D sublattice $\Lambda_2 = \Lambda \cap \operatorname{span}(v_1, v_2)$: if $I_2 := [\Lambda_2 : v_1\Z + v_2\Z] \ge 2$, take a coset generator $w = (a v_1 + v_2)/I_2 \in \Lambda_2 \setminus \R v_1$ with $|a| \le I_2/2$; then $\|w\|_K \le \frac{|a|+1}{I_2}\lambda_2 \le \lambda_2$, strictly $<\lambda_2$ if $I_2 \ge 3$ (contradiction), and if $I_2 = 2$ then $\|w\|_K = \lambda_2$ so replacing $v_2$ by $w$ preserves successive minima while halving $I_V$, contradicting minimality of $I_V$.
+
+Hence $\Lambda / V\Z^3$ is cyclic of order $I_V$, generated by a single coset vector
+\[
+u \;=\; \frac{a_1 v_1 + a_2 v_2 + v_3}{I_V} \;\in\; \Lambda \setminus \operatorname{span}(v_1, v_2), \qquad |a_1|, |a_2| \le \frac{I_V}{2}.
+\]
+By definition of $\lambda_3$, $\|u\|_K \ge \lambda_3$. Suppose for contradiction that $I_V \ge 3$. By the triangle inequality and $\lambda_1 \le \lambda_2 \le \lambda_3$,
+\[
+\|u\|_K \;\le\; \frac{|a_1|\lambda_1 + |a_2|\lambda_2 + \lambda_3}{I_V} \;\le\; \frac{|a_1| + |a_2| + 1}{I_V}\,\lambda_3.
+\]
+By the exact integer dichotomy kernel-verified in Lean~4.36.0 (\texttt{minkowski\_3d\_index\_arithmetic}), any integers $I_V \ge 3$ and $|a_1|, |a_2| \le I_V/2$ satisfy one of two cases:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item $|a_1| + |a_2| + 1 \le I_V$: if strict ($< I_V$), then $\|u\|_K < \lambda_3$, a contradiction. If $|a_1| + |a_2| + 1 = I_V$, then $\|u\|_K = \lambda_3$, so replacing $v_3$ by $u$ yields a successive-minima triple of index $1 < I_V$, contradicting minimality of $I_V$.
+\item $I_V$ is even with $I_V \ge 4$ and $|a_1| = |a_2| = I_V/2$: then $2u = (\sgn a_1) v_1 + (\sgn a_2) v_2 + (2/I_V) v_3 \in \Lambda$, hence $(2/I_V) v_3 \in \Lambda \setminus \operatorname{span}(v_1, v_2)$ has norm $(2/I_V)\lambda_3 \le \lambda_3/2 < \lambda_3$, a contradiction.
+\end{enumerate}
+Thus $I_V \in \{1, 2\}$. When $I_V = 2$, $a_1, a_2 \in \{0, 1\}$ cannot have $a_1 = 0$ or $a_2 = 0$ (otherwise $(a_i v_i + v_3)/2$ has norm $\le \lambda_3$ and either contradicts $\lambda_3$ or reduces $I_V$ to $1$), so $a_1 = a_2 = 1$ and $\Lambda = V(\Z^3 + \frac{1}{2}(1,1,1)^T\Z)$. Its dual is $\Lambda^* = V^{-T}\{z \in \Z^3 : (z_1+z_2+z_3)/2 \in \Z\} = V^{-T} L_{\mathrm{even}}$.
+\end{proof}
+
+\begin{lemma}[Exact Compact Root Bounds]\label{lem:root-bounds}
+Every candidate lattice $\Lambda$ satisfying \eqref{eq:candidate} obeys:
+\begin{align}
+\lambda_2 \lambda_3 \;\le\; \det(\Lambda) &\;\le\; \frac{6}{\vphi^3} \;=\; 6\sqrt{5} - 12 \;<\; M_Q := \frac{182}{128}, \label{eq:det-bounds} \\
+1 \;\le\; \lambda_2 &\;\le\; L_{2,Q} := \frac{153}{128}, \qquad 1 \;\le\; \lambda_3 \;\le\; M_Q = \frac{182}{128}. \label{eq:lam-bounds}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $\vol(C_3) = 8$ and $\lambda_1 = 1$, Minkowski's second theorem~\cite{Minkowski1896} gives $\lambda_1 \lambda_2 \lambda_3 \vol(C_3) \le 2^3 \det(\Lambda)$, i.e., $\lambda_2 \lambda_3 \le \det(\Lambda)$. Since $\vol(O_3) = 4/3$, Minkowski's first theorem on $(O_3, \Lambda^*)$ gives $\lambda_1(O_3, \Lambda^*)^3 \vol(O_3) \le 2^3 \det(\Lambda^*) = 8/\det(\Lambda)$, hence
+\[
+\det(\Lambda) \;\le\; \frac{6}{\lambda_1(O_3, \Lambda^*)^3} \;\le\; \frac{6}{\vphi^3} \;=\; 6(\sqrt{5} - 2) \;=\; 6\sqrt{5} - 12 \;\approx\; 1.416408.
+\]
+The strict rational inequalities $6\sqrt{5} - 12 < \frac{182}{128} = 1.421875$ and $\frac{182}{128} < \bigl(\frac{153}{128}\bigr)^2 \approx 1.428772$ follow from $(182 + 12\cdot 128)^2 = 2{,}951{,}524 > 2{,}949{,}120 = 5(6\cdot 128)^2$ and $153^2 = 23{,}409 > 23{,}296 = 182 \cdot 128$ (kernel-verified in Lean~4.36.0 as \texttt{root\_bound\_M\_exact} and \texttt{root\_bound\_L2\_exact}). Since $1 \le \lambda_2 \le \lambda_3$ and $\lambda_2^2 \le \lambda_2\lambda_3 \le 6/\vphi^3 < M_Q$, \eqref{eq:lam-bounds} follows immediately.
+\end{proof}
+
+\begin{lemma}[Bell-Number $B_3 = 5$ Column-Maximum Patterns and Residual $\Oh \times \{\pm 1\}^3$ Normalizations]\label{lem:bell5}
+Let $V = [v_1, v_2, v_3]$ satisfy $\|v_1\|_\infty = 1$, $\|v_2\|_\infty = \lambda_2$, $\|v_3\|_\infty = \lambda_3$. By applying signed row permutations $P \in \Oh$ on the left and diagonal column sign flips $D \in \{\pm 1\}^3$ on the right (note that $V D$ generates the \emph{exact same lattice} $\Lambda$ in both \texttt{mode = 1} and \texttt{mode = 2}, since $\frac{1}{2}(v_1+v_2+v_3) - v_j \in \Lambda$ for each $j \in \{1,2,3\}$), we may normalize $V$ so that the row indices $(r_0, r_1, r_2) \in \{0,1,2\}^3$ attaining the maximum absolute entry of columns $0, 1, 2$ match one of the $B_3 = 5$ canonical equivalence patterns:
+\begin{align*}
+\texttt{pat}=0:\ (0,1,2),\quad
+\texttt{pat}=1:\ (0,0,1),\quad
+\texttt{pat}=2:\ (0,1,0),\\
+\texttt{pat}=3:\ (0,1,1),\quad
+\texttt{pat}=4:\ (0,0,0),
+\end{align*}
+with $V_{r_0,0} = 1$, $V_{r_1,1} = \lambda_2$, $V_{r_2,2} = \lambda_3$ all strictly positive, remaining entries obeying $|x_2|, |x_3| \le 1$, $|x_4|, |x_5| \le \lambda_2$, $|x_6|, |x_7| \le \lambda_3$, and the residual non-negativity/ordering constraints in \Cref{tab:symm}.
+\end{lemma}
+
+\begin{table}[t]
+\centering
+\caption{Explicit commuting diagonal generators $(P, D) \in \Oh \times \{\pm 1\}^3$ (acting as $V \mapsto P V D$, listing diagonal sign triples of $P$ and $D$) proving completeness of the residual sign and ordering normalizations in \Cref{lem:bell5}. Every generator fixes all three positive column maxima while flipping exactly one target entry (and leaving the other target entry invariant). Verified exhaustively in Lean~4.36.0 (\texttt{residual\_sign\_symmetries\_complete}).}
+\label{tab:symm}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Pattern & Max rows & Normalized constraints & Gen.\ 1 $(\operatorname{diag} P,\ \operatorname{diag} D)$ & Gen.\ 2 $(\operatorname{diag} P,\ \operatorname{diag} D)$ & Extra swap \\
+\midrule
+\texttt{pat=0} & $(0,1,2)$ & $x_4 = V_{0,1} \ge 0,\; x_6 = V_{0,2} \ge 0$ & $(1,-1,1),\ (1,-1,1)$ & $(1,1,-1),\ (1,1,-1)$ & --- \\
+\texttt{pat=1} & $(0,0,1)$ & $x_2 = V_{1,0} \ge 0,\; x_3 = V_{2,0} \ge 0$ & $(1,-1,1),\ (1,1,-1)$ & $(1,1,-1),\ (1,1,1)$ & --- \\
+\texttt{pat=2} & $(0,1,0)$ & $x_2 = V_{1,0} \ge 0,\; x_3 = V_{2,0} \ge 0$ & $(1,-1,1),\ (1,-1,1)$ & $(1,1,-1),\ (1,1,1)$ & --- \\
+\texttt{pat=3} & $(0,1,1)$ & $x_2 = V_{1,0} \ge 0,\; x_3 = V_{2,0} \ge 0$ & $(1,-1,1),\ (1,-1,-1)$ & $(1,1,-1),\ (1,1,1)$ & --- \\
+\texttt{pat=4} & $(0,0,0)$ & $x_2 = V_{1,0} \ge x_3 = V_{2,0} \ge 0$ & $(1,-1,1),\ (1,1,1)$ & $(1,1,-1),\ (1,1,1)$ & swap rows 1, 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Because column ordering is fixed by $1 = \lambda_1 \le \lambda_2 \le \lambda_3$, only row permutations $\pi \in S_3$ act on $(r_0, r_1, r_2) \in \{0,1,2\}^3$. The orbits of $S_3$ on $\{0,1,2\}^3$ biject with set partitions of $\{0,1,2\}$, counted by the third Bell number $B_3 = 5$ (verified over all $27$ triples in Lean~4.36.0 as \texttt{bell\_five\_patterns\_exhaustive}). Multiplying on the right by $D = \operatorname{diag}(\sgn V_{r_0,0}, \sgn V_{r_1,1}, \sgn V_{r_2,2})$ makes all three column maxima positive. Next, for each pattern, \Cref{tab:symm} lists two explicit diagonal pairs $(P_1, D_1)$ and $(P_2, D_2)$ in $\Oh \times \{\pm 1\}^3$: direct coordinatewise multiplication $(P V D)_{r,c} = (P)_{r,r} (D)_{c,c} V_{r,c}$ verifies that both generators fix all three column-maximum entries $(r_0,0), (r_1,1), (r_2,2)$, while Generator~1 flips the sign of the first target entry without changing the second, and Generator~2 flips the sign of the second target entry without changing the first. Thus all four sign combinations of the two target entries map onto the nonnegative quadrant; for \texttt{pat = 4}, swapping rows 1 and 2 fixes row 0 (and hence all three maxima) while enforcing $x_2 \ge x_3 \ge 0$. Completeness across all 5 patterns and all sign combinations is kernel-verified in Lean~4.36.0 (\texttt{residual\_sign\_symmetries\_complete}).
+\end{proof}
+
+Combining Lemmas~\ref{lem:index}, \ref{lem:root-bounds}, and \ref{lem:bell5}, every candidate lattice $\Lambda$ satisfying \eqref{eq:candidate} maps to a point $x = (\lambda_2, \lambda_3, x_2, x_3, x_4, x_5, x_6, x_7)$ inside one of $2 \times 5 = 10$ compact dyadic root boxes (denominator $2^7 = 128$), parameterized by the affine map $x \mapsto B_{\texttt{pat}}(x) \in \R^{3\times 3}$ in which every coordinate $x_0,\dots,x_7$ occupies a \emph{unique} matrix entry of $B_{\texttt{pat}}(x)$:
+\begin{gather*}
+B_0(x)=\begin{psmallmatrix}1&x_4&x_6\\x_2&x_0&x_7\\x_3&x_5&x_1\end{psmallmatrix},\qquad
+B_1(x)=\begin{psmallmatrix}1&x_0&x_6\\x_2&x_4&x_1\\x_3&x_5&x_7\end{psmallmatrix},\qquad
+B_2(x)=\begin{psmallmatrix}1&x_4&x_1\\x_2&x_0&x_6\\x_3&x_5&x_7\end{psmallmatrix},\\
+B_3(x)=\begin{psmallmatrix}1&x_4&x_6\\x_2&x_0&x_1\\x_3&x_5&x_7\end{psmallmatrix},\qquad
+B_4(x)=\begin{psmallmatrix}1&x_0&x_1\\x_2&x_4&x_6\\x_3&x_5&x_7\end{psmallmatrix}.
+\end{gather*}
+
+\section{Exact 18-Face 9D \texorpdfstring{$\Q(\sqrt{5})$}{Q(sqrt(5))} Farkas Local Uniqueness}\label{sec:farkas}
+
+Any global branch-and-bound proof cannot prune boxes containing $A_\vphi$ (or its canonical $\Oh \times \GL_3(\Z)$ copies) using strict global inequalities alone. We therefore establish strict local uniqueness on an explicit, \emph{unscaled} 9-dimensional $\ell_\infty$-cube around $A_\vphi$.
+
+Suppose a candidate lattice $\Lambda = B\Z^3$ (\texttt{mode = 1}) satisfies $\lambda_1(C_3, \Lambda) = 1$ and $\lambda_1(O_3, \Lambda^*) \ge \vphi$. For any signed permutation $P^{-1} \in \Oh$ and unimodular matrix $U^{-1} \in \GL_3(\Z)$, the transformed matrix $M := P^{-1} B U^{-1}$ generates the $\Oh$-equivalent lattice $M\Z^3 = P^{-1}\Lambda$, which satisfies \emph{simultaneously without any rescaling}:
+\begin{equation}\label{eq:unscaled-9d}
+\lambda_1(C_3, M\Z^3) \;=\; 1 \;\ge\; 1 \qquad\text{and}\qquad \lambda_1(O_3, M^{-T}\Z^3) \;\ge\; \vphi.
+\end{equation}
+Write $M = A_\vphi + \delta$ with full 9-dimensional perturbation $\delta = (\delta_{0,0}, \delta_{0,1}, \dots, \delta_{2,2}) \in \R^9$, and assume $\|\delta\|_\infty \le r_0 := \frac{3}{128} = 0.0234375$.
+
+\begin{lemma}[Strict Sign Preservation on $\|\delta\|_\infty \le 3/128$]\label{lem:sign-pres}
+For every $\delta \in \R^9$ with $\|\delta\|_\infty \le r_0 = \frac{3}{128}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item $\det(A_\vphi + \delta) > 0$ strictly; specifically, the exact $\Q(\sqrt{5})$ Taylor $\ell_1$-sums of degrees $1, 2, 3$ of $\det(A_\vphi + \delta)$ are $D_1 = 13 - 3\sqrt{5}$, $D_2 = 9 + \sqrt{5}$, and $D_3 = 6$, yielding
+\[
+\det(A_\vphi + \delta) \;\ge\; (\sqrt{5}-1) - D_1 r_0 - D_2 r_0^2 - D_3 r_0^3 \;=\; \frac{17527\sqrt{5}}{16384} - \frac{1373329}{1048576} \;\approx\; 1.082355 \;>\; 0.
+\]
+\item For each of the six primal contact vectors $z^{(i)}$ ($i=1,\dots,6$) in \Cref{tab:contacts} with active row $a_i$ and sign $\varepsilon_i \in \{\pm 1\}$ (satisfying $\varepsilon_i (A_\vphi z^{(i)})_{a_i} = 1$), the active row strictly dominates the other two rows:
+\[
+\|(A_\vphi + \delta) z^{(i)}\|_\infty \;=\; \varepsilon_i\bigl((A_\vphi + \delta) z^{(i)}\bigr)_{a_i} \;=\; 1 + \varepsilon_i \sum_{c=0}^2 z^{(i)}_c \delta_{a_i, c}.
+\]
+\item For each of the six dual contact vectors $w^{(j)}$ ($j=1,\dots,6$) in \Cref{tab:contacts} with cofactor sign vector $s^{(j)} \in \{\pm 1\}^3$, all $6 \times 3 = 18$ cofactor inner products $c_{j,k}(\delta) := \cof_k(A_\vphi + \delta)\cdot w^{(j)}$ strictly preserve their signs at $\delta = 0$, so
+\[
+\det(A_\vphi + \delta)\,\|(A_\vphi + \delta)^{-T} w^{(j)}\|_1 \;=\; \sum_{k=0}^2 s^{(j)}_k \cof_k(A_\vphi + \delta)\cdot w^{(j)}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each determinant $\det(A_\vphi + \delta)$ and dual cofactor $c_{j,k}(\delta)$ is a square-free multilinear polynomial of degree $\le 3$ in $\delta_0,\dots,\delta_8$ over $\Q(\sqrt{5})$, since each $\delta_{r,c}$ occupies a unique matrix entry. For $\det(A_\vphi + \delta)$, the degree-1 $\ell_1$-sum equals $\sum_{r,c} |\cof(A_\vphi)_{r,c}| = 13 - 3\sqrt{5}$, the degree-2 $\ell_1$-sum equals $2\sum_{r,c} |(A_\vphi)_{r,c}| = 9 + \sqrt{5}$, and the degree-3 $\ell_1$-sum equals $|S_3| = 6$, yielding the exact closed-form bound above. Analogously, summing exact $\Q(\sqrt{5})$ degree-$d$ coefficient absolute values weighted by $r_0^d$ certifies strict positivity of all 18 signed cofactors $s^{(j)}_k c_{j,k}(\delta)$ on $\|\delta\|_\infty \le \frac{3}{128}$. For every primal $z^{(i)}$ and $r \ne a_i$, $|(A_\vphi z^{(i)})_r| + 2\|z^{(i)}\|_1 r_0 < 1$ holds strictly in $\Q(\sqrt{5})$ (maximum value $\vphi^{-1} + 6\cdot \frac{3}{128} \approx 0.7587 < 1$). All three parts are kernel-verified in Lean~4.36.0 (\texttt{farkas\_9d\_det\_positive\_on\_r0}, \texttt{farkas\_9d\_primal\_row\_separation}, \texttt{farkas\_9d\_dual\_18\_signs\_preserved}).
+\end{proof}
+
+By \Cref{lem:sign-pres}, any perturbation $\delta \in [-r_0, r_0]^9$ satisfying \eqref{eq:unscaled-9d} must satisfy all 12 polynomial inequalities simultaneously:
+\begin{align}
+f_{p,i}(\delta) &\;:=\; \varepsilon_i \sum_{c=0}^2 z^{(i)}_c \delta_{a_i, c} \;\ge\; 0 \qquad (i = 1, \dots, 6), \label{eq:fp} \\
+f_{d,j}(\delta) &\;:=\; \sum_{k=0}^2 s^{(j)}_k \cof_k(A_\vphi + \delta)\cdot w^{(j)} - \vphi \det(A_\vphi + \delta) \;\ge\; 0 \qquad (j = 1, \dots, 6), \label{eq:fd}
+\end{align}
+each vanishing at $\delta = 0$. Because \eqref{eq:unscaled-9d} fixes $\lambda_1(C_3, M\Z^3) \ge 1$ and $\lambda_1(O_3, M^{-T}\Z^3) \ge \vphi$ separately, uniform scaling lies outside the feasible cone (scaling $A_\vphi$ up violates \eqref{eq:fd}; scaling $A_\vphi$ down violates \eqref{eq:fp}), so the system \eqref{eq:fp}--\eqref{eq:fd} is strictly pointed at $\delta = 0$ in all 9 dimensions.
+
+\begin{theorem}[18-Face Exact 9D Farkas Local Uniqueness]\label{thm:farkas}
+For every $\delta \in \R^9$ with $0 < \|\delta\|_\infty \le r_0 = \frac{3}{128}$, the system \eqref{eq:fp}--\eqref{eq:fd} is infeasible. Consequently, if $\Lambda = B\Z^3$ satisfies \eqref{eq:candidate} and $\|P^{-1} B U^{-1} - A_\vphi\|_\infty \le \frac{3}{128}$ for some $(P^{-1}, U^{-1}) \in \Oh \times \GL_3(\Z)$, then $P^{-1} B U^{-1} = A_\vphi$, i.e., $\Lambda = P \Lambda_\vphi$.
+\end{theorem}
+
+\begin{proof}
+Suppose $0 < r := \|\delta\|_\infty \le r_0 = \frac{3}{128}$. Then $\delta$ lies on one of the 18 boundary faces of $[-r, r]^9$: there exist $k \in \{0,\dots,8\}$ and $\sigma \in \{-1,+1\}$ such that $\delta_k = \sigma r$ and $|\delta_m| \le r$ for all $m \ne k$. For each of the 18 faces $(k, \sigma)$, \Cref{tab:farkas-weights} (Appendix~A) and \path{certs/farkas_18_faces_9d.json} supply explicit nonnegative rational weights $\lambda_i = \tilde{\lambda}_i / 1024 \ge 0$ ($i=1,\dots,6$) and $\mu_j = \tilde{\mu}_j / 1024 \ge 0$ ($j=1,\dots,6$). Forming the nonnegative combination
+\[
+H_{k,\sigma}(\delta) \;:=\; \sum_{i=1}^6 \lambda_i f_{p,i}(\delta) + \sum_{j=1}^6 \mu_j f_{d,j}(\delta) \;=\; \sum_{m=0}^8 v_m \delta_m + \sum_{|S|=2} c_S \prod_{m \in S}\delta_m + \sum_{|S|=3} c_S \prod_{m \in S}\delta_m,
+\]
+with $H_{k,\sigma}(0) = 0$, we obtain on face $(k, \sigma)$ the exact upper bound
+\begin{equation}\label{eq:farkas-bound}
+H_{k,\sigma}(\delta) \;\le\; \Bigl(\sigma v_k + \sum_{m \ne k} |v_m|\Bigr) r + M_2 r^2 + M_3 r^3 \;=\; -r\bigl(c_{\mathrm{lin}} - M_2 r - M_3 r^2\bigr),
+\end{equation}
+where $c_{\mathrm{lin}} := -\bigl(\sigma v_k + \sum_{m \ne k} |v_m|\bigr)$, $M_2 := \sum_{|S|=2}|c_S|$, and $M_3 := \sum_{|S|=3}|c_S|$. Since $M_2, M_3 \ge 0$ and $0 < r \le r_0$, we have $c_{\mathrm{lin}} - M_2 r - M_3 r^2 \ge c_{\mathrm{lin}} - M_2 r_0 - M_3 r_0^2 > 0$ for all 18 faces (\Cref{tab:farkas}; minimum margin $0.121012 > 0$ at $\delta_{2,0}+$, certifying radius $r_{\max} = 0.026617 > 0.023438 = \frac{3}{128}$). Hence $H_{k,\sigma}(\delta) < 0$, contradicting $\lambda_i, \mu_j \ge 0$ and \eqref{eq:fp}--\eqref{eq:fd}. Every one of the 18 strict $\Q(\sqrt{5})$ inequalities $16384 c_{\mathrm{lin}} - 384 M_2 - 9 M_3 > 0$ is kernel-verified in Lean~4.36.0 (\texttt{all\_18\_farkas\_faces\_9d\_certified}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact 9D Farkas local-uniqueness margins across all 18 faces of $\|\delta\|_\infty \le r_0 = 3/128 = 0.0234375$ (exact rational weights in Appendix~A, \Cref{tab:farkas-weights}, kernel-verified in $\Q(\sqrt{5})$ in Lean~4.36.0). Three faces ($\delta_{0,0}-$, $\delta_{0,2}+$, $\delta_{1,1}-$) are certified purely linearly ($M_2 = M_3 = 0$, $r_{\max} = \infty$).}
+\label{tab:farkas}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{\hspace{1.4em}}cccccc@{}}
+\toprule
+Face & $c_{\mathrm{lin}}$ & $M_2$ & $M_3$ & Gap at $\frac{3}{128}$ & $r_{\max}$ &
+Face & $c_{\mathrm{lin}}$ & $M_2$ & $M_3$ & Gap at $\frac{3}{128}$ & $r_{\max}$ \\
+\midrule
+$\delta_{0,0}+$ & 0.9952 & 34.637 & 28.404 & 0.1678 & 0.02808 & $\delta_{1,1}-$ & 1.0000 &  0.000 &  0.000 & 1.0000 & $\infty$ \\
+$\delta_{0,0}-$ & 1.0000 &  0.000 &  0.000 & 1.0000 & $\infty$ & $\delta_{1,2}+$ & 0.9964 & 30.261 & 25.408 & 0.2732 & 0.03206 \\
+$\delta_{0,1}+$ & 0.9961 & 32.878 & 25.408 & 0.2115 & 0.02962 & $\delta_{1,2}-$ & 0.9963 &  8.243 &  5.442 & 0.8001 & 0.11251 \\
+$\delta_{0,1}-$ & 0.9971 & 11.365 &  8.542 & 0.7260 & 0.08261 & $\delta_{2,0}+$ & 0.9953 & 36.637 & 28.404 & \textbf{0.1210} & \textbf{0.02662} \\
+$\delta_{0,2}+$ & 1.0000 &  0.000 &  0.000 & 1.0000 & $\infty$ & $\delta_{2,0}-$ & 0.9980 & 21.412 & 17.558 & 0.4866 & 0.04495 \\
+$\delta_{0,2}-$ & 0.9975 & 21.412 & 17.558 & 0.4860 & 0.04493 & $\delta_{2,1}+$ & 0.9959 &  7.469 &  5.442 & 0.8179 & 0.12242 \\
+$\delta_{1,0}+$ & 0.9972 & 25.788 & 20.554 & 0.3815 & 0.03755 & $\delta_{2,1}-$ & 0.9973 & 32.495 & 25.408 & 0.2217 & 0.02999 \\
+$\delta_{1,0}-$ & 0.9964 & 30.261 & 25.408 & 0.2732 & 0.03206 & $\delta_{2,2}+$ & 0.9974 & 10.835 &  8.542 & 0.7388 & 0.08620 \\
+$\delta_{1,1}+$ & 0.9975 & 21.412 & 17.558 & 0.4860 & 0.04493 & $\delta_{2,2}-$ & 0.9973 & 32.495 & 25.408 & 0.2217 & 0.02999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_farkas_local_stability.pdf}
+\caption{Exact 9D local stability around $A_\vphi$. (a)~Exact $\Q(\sqrt{5})$ Farkas descent budgets across all 18 faces of $\|\delta\|_\infty \le r_0 = 3/128$ (minimum margin $+0.1210$ at $\delta_{2,0}+$, $r_{\max} = 0.02662 > 0.02344$). (b)~Cross-section of $\llconst(A_\vphi + \delta) - \vphi$ in the $(\delta_{0,1}, \delta_{1,0})$ slice displaying the sharp polyhedral cusp at $A_\vphi$ with the certified box $\|\delta\|_\infty \le 3/128$ overlaid.}
+\label{fig:farkas}
+\end{figure}
+
+\section{Zero-Float \texorpdfstring{$\Z[\sqrt{5}]$}{Z[sqrt(5)]} Branch-and-Bound Certification}\label{sec:bnb}
+
+To complete the global proof of \Cref{thm:main}, we partition each of the 10 compact 8D root boxes from \Cref{sec:reduction} by exact dyadic bisection into finite binary trees whose leaves are certified strictly in exact integer arithmetic over $\Z[\sqrt{5}]$, with \emph{zero} floating-point operations.
+
+\subsection{Dyadic Box Representation and Exact Leaf Rules}
+Every node represents an 8D dyadic box $Q = \prod_{i=0}^7 [l_i 2^{-s_i}, h_i 2^{-s_i}]$ with integer endpoints $l_i \le h_i$ and shifts $s_i \ge 7$. Rescaling all coordinates to the common shift $S := \max_i s_i$ gives integer endpoints $L_i, H_i \in \Z$ with denominator $\mathrm{ONE} := 2^S$. At an internal node with tag $d \in \{0,\dots,7\}$, coordinate $d$ is bisected exactly at its dyadic midpoint (incrementing $s_d$ by $1$ if $l_d + h_d$ is odd), exhaustively covering $Q$ (\texttt{dyadic\_split\_complete}).
+
+Every leaf carries one of five exact certificate tags:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{\texttt{DOM} (Domain Order / Box Feasibility):} Certifies that $Q$ lies completely outside the canonical domain of \Cref{lem:root-bounds,lem:bell5}: either $L_0 > H_1$ ($\lambda_2 > \lambda_3$), or $L_0 L_1 > (6\sqrt{5} - 12)\cdot 2^{2S}$ ($\lambda_2 \lambda_3 > 6/\vphi^3$), or (for \texttt{pat = 4}) $H_2 < L_3$ ($x_2 < x_3$), or $\min_{[L_i, H_i]} |x_i| > H_0$ ($i \in \{4,5\}$) or $> H_1$ ($i \in \{6,7\}$).
+\item \textbf{\texttt{PRIM} (Primal Successive-Minima Violation):} Supplies an index referencing a nonzero lattice coordinate vector $v = (a, b, c)^T \in \Z^3 \setminus \{0\}$ (or $\frac{1}{2}\Z^3 \setminus \{0\}$ with $a \equiv b \equiv c \pmod 2$ for \texttt{mode = 2}, stored as integer $2v$) with linear-independence level $m_t \in \{0,1,2\}$ assigned strictly by
+\[
+m_t \;=\; \begin{cases} 2 & \text{if } c \ne 0 \quad (\text{so } B(x)v \notin \operatorname{span}(v_1, v_2)), \\ 1 & \text{if } c = 0,\ b \ne 0 \quad (\text{so } B(x)v \notin \operatorname{span}(v_1)), \\ 0 & \text{if } b = c = 0,\ a \ne 0 \quad (\text{so } B(x)v \ne 0). \end{cases}
+\]
+Because $V = B(x)$ is nonsingular for any admissible lattice, linear independence is guaranteed purely by the integer coordinates (\texttt{prim\_witness\_level\_sound}). Letting $T_{\mathrm{lo}} := 1$ if $m_t = 0$, $T_{\mathrm{lo}} := L_0 / 2^S \le \lambda_2$ if $m_t = 1$, and $T_{\mathrm{lo}} := L_1 / 2^S \le \lambda_3$ if $m_t = 2$, exact interval arithmetic on each row of $B(x)\cdot 2v$ certifies $\|B(x)v\|_\infty < T_{\mathrm{lo}} \le \lambda_{m_t+1}$ strictly for every $x \in Q$, contradicting the definition of $\lambda_{m_t+1}$.
+\item \textbf{\texttt{DET} (Minkowski Determinant Bound):} Certifies across all $2^8 = 256$ corners of $Q$ either $|\det(B(x))| < I_V \cdot (L_0/2^S)(L_1/2^S) \le I_V \lambda_2 \lambda_3$ (\texttt{DET\_LO}, contradicting Minkowski's second theorem $|\det(B)| \ge I_V \lambda_2 \lambda_3$), or $\sigma \det(B(x)) > I_V(6\sqrt{5} - 12)$ for a fixed sign $\sigma \in \{\pm 1\}$ (\texttt{DET\_HI}, contradicting Minkowski's first theorem on $O_3$).
+\item \textbf{\texttt{DUAL} (Dual Short-Vector Witness):} Supplies a nonzero dual integer vector $z \in \Z^3 \setminus \{0\}$ (with $z_1 + z_2 + z_3 \equiv 0 \pmod 2$ for \texttt{mode = 2}) and orientation sign $\sigma \in \{\pm 1\}$, and certifies at all $2^8 = 256$ corners $v$ of $Q$ that
+\begin{equation}\label{eq:dual-corner}
+\sigma \det(B(v)) > 0 \qquad\text{and}\qquad \vphi\,\sigma \det(B(v)) - \sum_{r=0}^2 \bigl|\det\bigl(B^{(r \leftarrow z)}(v)\bigr)\bigr| > 0,
+\end{equation}
+where $B^{(r \leftarrow z)}$ replaces row $r$ of $B$ with $z$.
+\item \textbf{\texttt{LOC} (Pullback into 9D Farkas Ball of Copy $k$):} Applicable only in \texttt{mode = 1} (\texttt{pat} $\in \{0,1,2,3\}$). Supplies an index $k$ referencing one of the 48 pre-enumerated canonical orbit maps $(P_k^{-1}, U_k^{-1}) \in \Oh \times \GL_3(\Z)$ of $A_\vphi$ (\texttt{pat 0}: 22, \texttt{pat 1}: 9, \texttt{pat 2}: 9, \texttt{pat 3}: 8, \texttt{pat 4}: 0), and certifies via exact linear interval bounds in $\Z[\sqrt{5}]$ that for all $x \in Q$ and all $(r, c) \in \{0,1,2\}^2$,
+\[
+\bigl|(P_k^{-1} B(x) U_k^{-1})_{r,c} - (A_\vphi)_{r,c}\bigr| \;<\; \frac{3}{128}.
+\]
+By \Cref{thm:farkas}, the only possible candidate point in $Q$ is the exact copy $B = P_k A_\vphi U_k$ representing $P_k \Lambda_\vphi$.
+\end{enumerate}
+
+\subsection{Multilinear and Separately-Concave Corner Soundness}
+Because each variable $x_0, \dots, x_7$ occupies a \emph{unique} entry of $B_{\texttt{pat}}(x)$, both $\det(B(x))$ and every cofactor entry $c_r(x) := \det(B^{(r \leftarrow z)}(x))$ are \emph{separately affine (multilinear)} functions of $x_0, \dots, x_7$.
+
+\begin{theorem}[Soundness of 256-Corner Evaluation for \texttt{DET} and \texttt{DUAL}]\label{thm:corner}
+Let $g, h_0, h_1, h_2 : \R^n \to \R$ be separately affine on a box $Q = \prod_{i=1}^n [l_i, h_i]$. If
+\[
+g(v) - |h_0(v)| - |h_1(v)| - |h_2(v)| \;>\; 0
+\]
+holds at all $2^n$ vertices $v \in \prod_{i=1}^n \{l_i, h_i\}$, then $g(x) - |h_0(x)| - |h_1(x)| - |h_2(x)| > 0$ holds at \emph{every} point $x \in Q$.
+\end{theorem}
+
+\begin{proof}
+For every sign vector $s = (s_0, s_1, s_2) \in \{-1,+1\}^3$, the function $F_s(x) := g(x) - s_0 h_0(x) - s_1 h_1(x) - s_2 h_2(x)$ is separately affine on $Q$, and $g(x) - \sum_{r=0}^2 |h_r(x)| = \min_{s \in \{\pm 1\}^3} F_s(x)$. By induction on $n$, a separately affine function strictly positive at all $2^n$ vertices of $Q$ is strictly positive everywhere on $Q$. Hence $F_s(x) > 0$ for all $s \in \{\pm 1\}^3$ and all $x \in Q$, yielding the claim. Both the multilinear induction (\texttt{multilinear\_box\_pos}) and this exact corollary (\texttt{sep\_affine\_minus\_abs3\_box\_pos}) are formally proved in Lean~4.36.0.
+\end{proof}
+
+Applying \Cref{thm:corner} to $g(x) = \vphi\,\sigma\det(B(x))$ and $h_r(x) = \det(B^{(r \leftarrow z)}(x))$ proves that \eqref{eq:dual-corner} at the 256 corners certifies $\|(B(x))^{-T} z\|_1 < \vphi$ strictly on the entire box $Q$ (and similarly for \texttt{DET\_LO} with $g(x) = I_V L_0 L_1 2^{-2S}$, $h_0(x) = \det(B(x))$, $h_1=h_2=0$, and for \texttt{DET\_HI} with $h_0=h_1=h_2=0$).
+
+\subsection{Exact Zero-Float Overflow Safety and Complete 10-Case Results}
+In \path{src/exact_z5_check.h}, all checks execute exclusively in signed 128-bit integers (\texttt{\_\_int128}), guarded by an explicit dyadic shift cap $S \le 18$ (actual maximum across all 10 trees: $S_{\max} = 16$). In \texttt{exact\_check\_dual}, writing $s_d = \sigma\det(B(v)) \cdot 2^{3S}$ and $\mathrm{lhs} = (\sum_r |c_r(v)|)\cdot 2^S$, the inequality $\vphi s_d > \mathrm{lhs}$ is equivalent to $\sqrt{5} s_d > L_{\mathrm{val}} := 2\,\mathrm{lhs} - s_d$. Guarding $L_{\mathrm{val}} < 3 s_d$ before squaring ensures $|s_d| < 6\cdot (2\cdot 2^{16})^3 < 2^{54}$ and $5 s_d^2, L_{\mathrm{val}}^2 < 9\cdot 2^{108} < 2^{112} \ll 2^{127}$, leaving over 15 bits of signed \texttt{\_\_int128} headroom. Moreover, our independent Lean~4 executable (\path{lean/VerifyCerts.lean}) replays all 9,785,529 leaves using arbitrary-precision \texttt{Int} with \emph{no} fixed-width integer assumption whatsoever.
+
+\Cref{tab:bnb} and \Cref{fig:bnb} report the complete exact verification across all 10 cases: \textbf{9,785,529 leaves} and \textbf{9,785,519 splits}, zero failures, compressed to \textbf{3,659,012 bytes (3.49~MB)} in \path{certs/all_10_exact_certs.tar.xz} (SHA-256 \texttt{bccf78a181...}). Notably, \texttt{pat = 4} and \emph{all five} \texttt{mode = 2} ($I_V = 2$) cases close completely with \textbf{0 \texttt{LOC} leaves}, proving that no BCC-index-2 lattice can approach $\vphi$.
+
+\begin{table}[t]
+\centering
+\caption{Complete zero-float $\Z[\sqrt{5}]$ verification breakdown across all 10 exhaustive cases ($I_V \in \{1,2\}$, Bell-5 patterns \texttt{pat} $\in \{0..4\}$), verified identically by both the C11 \texttt{\_\_int128} verifier and the arbitrary-precision Lean~4 \texttt{Int} verifier. Total: 9,785,529 leaves, 9,785,519 splits, $S_{\max} = 16 \le 18$, 28,454,581 raw bytes (3,659,012 bytes compressed).}
+\label{tab:bnb}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcrrrrrrrc@{}}
+\toprule
+Case & Copies & \texttt{DOM} & \texttt{DET} & \texttt{PRIM} & \texttt{DUAL} & \texttt{LOC} & Total Leaves & $S_{\max}$ & SHA-256 (prefix) \\
+\midrule
+M1 p0 $(0,1,2)$ & 22 & 204,054 & 6,955 & 1,226,817 & 1,371,379 & 17,613 & 2,826,818 & 16 & \texttt{7d9aab9629} \\
+M1 p1 $(0,0,1)$ &  9 & 171,733 & 3,708 &   961,771 &   872,650 &  7,103 & 2,016,965 & 16 & \texttt{66da1039aa} \\
+M1 p2 $(0,1,0)$ &  9 & 173,462 & 5,791 &   961,927 &   889,427 &  7,784 & 2,038,391 & 16 & \texttt{b8602140a2} \\
+M1 p3 $(0,1,1)$ &  8 & 180,372 & 5,115 &   898,347 &   812,541 &  4,534 & 1,900,909 & 16 & \texttt{7e031ef7dc} \\
+M1 p4 $(0,0,0)$ &  0 & 140,560 & 2,661 &   394,587 &   355,052 &      0 &   892,860 & 12 & \texttt{b217bde00d} \\
+\midrule
+M2 p0 $(0,1,2)$ &  0 &   1,557 &    21 &    19,364 &    11,457 &      0 &    32,399 & 11 & \texttt{3f26ea7db2} \\
+M2 p1 $(0,0,1)$ &  0 &   1,357 &    10 &    13,520 &     7,061 &      0 &    21,948 & 11 & \texttt{af70b94c7c} \\
+M2 p2 $(0,1,0)$ &  0 &   1,563 &     3 &    12,520 &     7,274 &      0 &    21,360 & 11 & \texttt{935bbe1706} \\
+M2 p3 $(0,1,1)$ &  0 &   1,531 &     3 &    13,791 &     8,821 &      0 &    24,146 & 11 & \texttt{7771cac970} \\
+M2 p4 $(0,0,0)$ &  0 &   1,535 &     5 &     5,707 &     2,486 &      0 &     9,733 & 11 & \texttt{58de3db145} \\
+\midrule
+\textbf{Total}  & \textbf{48} & \textbf{877,724} & \textbf{24,272} & \textbf{4,508,351} & \textbf{4,338,148} & \textbf{37,034} & \textbf{9,785,529} & \textbf{16} & \texttt{bccf78a181} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_bnb_pruning_breakdown.pdf}
+\caption{Complete 10-case exact $\Z[\sqrt{5}]$ branch-and-bound certification across 9,785,529 leaves. (a)~Per-case pruning composition showing that \texttt{LOC} (37,034 leaves, 0.38\%) occurs exclusively in \texttt{Mode 1 pat 0..3}. (b)~Dramatic separation between index-1 (9.68M leaves, 48 canonical copies of $A_\vphi$) and index-2 (110k leaves, 0 copies).}
+\label{fig:bnb}
+\end{figure}
+
+\section{Formal Verification in Lean~4.36.0 and Dual Independent Audits}\label{sec:lean}
+
+Our artifact provides five independent verification layers minimizing the trusted computing base:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Formalization (\path{lean/CubeTransferenceExact.lean}):} Compiles under \texttt{lean -DwarningAsError=true} with zero external dependencies (no Mathlib), zero \texttt{sorryAx}, and zero \texttt{native\_decide} (\texttt{Lean.ofReduceBool}), as audited by \path{lean/AuditAxioms.lean}. \Cref{tab:lean} summarizes all 24 core theorems (48 total kernel-checked theorems including 6 symbolic polynomial identities and 18 individual 9D Farkas face theorems).
+\item \textbf{Standalone Zero-Float C11 Verifier (\path{src/verify_exact_c99.c}):} Compiles cleanly under \texttt{gcc -O3 -std=c11 -Wall -Wextra -Werror} with zero \texttt{float}, \texttt{double}, or \texttt{math.h} references, verifying all 9,785,529 leaves across all 10 binary trees in $\approx 18$~seconds.
+\item \textbf{Independent Arbitrary-Precision Lean~4 Verifier (\path{lean/VerifyCerts.lean}):} A completely independent Lean~4.36.0 executable sharing zero code with C11 and using arbitrary-precision Lean \texttt{Int} and exact \texttt{Z5} arithmetic from \texttt{CubeTransferenceExact}, replaying \emph{100\% of all 9,785,529 leaves} across all 10 Mode-1 and Mode-2 trees with zero fixed-width overflow assumptions.
+\item \textbf{Pure-Python Zero-Float Verifier (\path{src/verify_zero_float.py}):} Executes under \texttt{python3 -W error}, performs an AST and C11 source audit confirming zero floating-point literals or imports, independently verifies the 2D/3D witnesses, all 18 9D Farkas faces in $\Q(\sqrt{5})$, all 48 orbit maps, and replays all five Mode-2 certificate trees (109,586 leaves) in arbitrary-precision Python \texttt{int}.
+\item \textbf{Adversarial \texttt{pytest -W error} Suite (\path{tests/test_cube_transference.py}):} All 9 tests pass in 4.7~seconds, confirming that $A_\vphi$ itself \emph{survives} all non-\texttt{LOC} pruners (\texttt{DOM}, \texttt{DET}, \texttt{PRIM}, \texttt{DUAL}) and is captured exclusively by \texttt{LOC}, while four adversarial certificate mutations (tag corruption, truncation, witness perturbation, dual sign flip) are strictly rejected.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of core theorems formally verified in standalone \texttt{Init}-only Lean~4.36.0 (\texttt{lean/CubeTransferenceExact.lean}, audited via \texttt{AuditAxioms.lean}: 0 \texttt{sorryAx}, 0 \texttt{Lean.ofReduceBool}, 0 warnings).}
+\label{tab:lean}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{5.5cm}p{7.1cm}l@{}}
+\toprule
+Theorem Identifier & Mathematical Content & Axioms \\
+\midrule
+\texttt{golden\_ratio\_quadratic}, \texttt{silver\_ratio\_quadratic} & $\vphi^2 = \vphi + 1$ in $\Z[\sqrt{5}]$; $(\sqrt{2})^2 = 2$ in $\Z[\sqrt{2}]$ & None \\
+\texttt{z5\_isPos\_iff}, \texttt{z5\_isPos\_antisym} & Exact $\Z[\sqrt{5}]$ order characterization \& antisymmetry & \texttt{Init} \\
+\texttt{silver\_2d\_lower\_bound} & Exact 2D $\llconst(C_2) \ge (1+\sqrt{2})/2$ + box reduction & \texttt{Init} \\
+\texttt{det\_twoAphi\_exact}, \texttt{adjugate\_twoAphi\_exact} & $\det(A_\vphi) = \sqrt{5}-1$ \& $A_\vphi \adj(A_\vphi) = \det(A_\vphi) I_3$ & \texttt{propext}/\texttt{Init} \\
+\texttt{golden\_3d\_lower\_bound} & Exact 3D $\llconst(C_3) \ge \vphi$, 12+12 contacts, box reduction & \texttt{Init} \\
+\texttt{minkowski\_3d\_index\_arithmetic} & Core integer dichotomy for $I_V \in \{1, 2\}$ (\Cref{lem:index}) & \texttt{Init} \\
+\texttt{bell\_five\_patterns\_exhaustive} & All $27$ tuples in $\{0,1,2\}^3$ reduce to Bell-5 patterns & \texttt{Init} \\
+\texttt{residual\_sign\_symmetries\_complete} & Completeness of all 5 residual sign normalizations (\Cref{tab:symm}) & \texttt{Init} \\
+\texttt{prim\_witness\_level\_sound} & Linear independence of \texttt{PRIM} witness levels $m_t \in \{0,1,2\}$ & \texttt{Init} \\
+\texttt{root\_bound\_M\_exact}, \texttt{root\_bound\_L2\_exact} & $182/128 > 6/\vphi^3$ and $(153/128)^2 > 182/128$ & None \\
+\texttt{dyadic\_split\_complete} & Dyadic bisection exhaustively covers parent box & \texttt{Init} \\
+\texttt{multilinear\_box\_pos} & General $n$D separately-affine vertex positivity & \texttt{propext}, \texttt{Quot} \\
+\texttt{sep\_affine\_minus\_abs3\_box\_pos} & General $n$D $g - \sum_{r=0}^2 |h_r|$ corner soundness (\Cref{thm:corner}) & \texttt{propext}, \texttt{Quot} \\
+\texttt{all\_48\_orbit\_copies\_valid} & All 48 $(P_k^{-1}, U_k^{-1}) \in \Oh \times \GL_3(\Z)$ valid & \texttt{Init} \\
+\texttt{farkas\_9d\_det\_positive\_on\_r0} & $\det(A_\vphi + \delta) > 0$ on $\|\delta\|_\infty \le 3/128$ & \texttt{Init} \\
+\texttt{farkas\_9d\_primal\_row\_separation} & Primal active-row dominance on $\|\delta\|_\infty \le 3/128$ & \texttt{Init} \\
+\texttt{farkas\_9d\_dual\_18\_signs\_preserved} & All 18 dual cofactor signs preserved on $\|\delta\|_\infty \le 3/128$ & \texttt{Init} \\
+\texttt{dual\_polys\_9d\_match\_symbolic} & Exact symbolic 9D dual polynomials (6 sub-theorems) & \texttt{Init} \\
+\texttt{all\_18\_farkas\_faces\_9d\_certified} & All 18 9D Farkas faces certified at $r_0 = 3/128$ (18 faces) & \texttt{Init} \\
+\texttt{cube\_transference\_master\_pillars} & Master conjunction of witness, Bell-5, and 9D Farkas & \texttt{Init} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{General 3D Polar Transference, Trust Boundary, and Open Problems}\label{sec:discussion}
+
+\subsection{Mahler-Volume Comparison and Facet Rigidity around \texorpdfstring{$(C_3, \Lambda_\vphi)$}{(C3, Lambda\_phi)}}
+\Cref{cor:ll3} connects our exact determination $\llconst(C_3) = \vphi$ directly to the 3D Mahler volume landscape (\Cref{tab:3d-bench}). Every body whose Mahler volume exceeds $64/\vphi^3 = 64\sqrt{5}-128 \approx 15.10835$---including the Euclidean ball $B_2^3$ ($\mathcal{P} = 16\pi^2/9 \approx 17.546$) and all bodies within $13.9\%$ of the Blaschke--Santal\'o maximum---is rigorously ruled out from attaining $\vphi$ by \eqref{eq:mink-mahler} alone. Among low-Mahler-volume benchmark bodies, the rhombic dodecahedron $K_{\mathrm{RD}} = \{x \in \R^3 : |x_i \pm x_j| \le 1\ (i < j)\}$ (polar to the cuboctahedron $K_{\mathrm{RD}}^\circ = \operatorname{conv}\{\pm e_i \pm e_j\}$, with gauge $\|y\|_{K_{\mathrm{RD}}^\circ} = \max(\|y\|_\infty, \frac{1}{2}\|y\|_1)$) attains $\llconst(K_{\mathrm{RD}}) \ge \frac{3}{2}$ on the FCC/BCC pair $(D_3, D_3^*)$ (isometric to $A_3/A_3^*$): every nonzero $x \in D_3 = \{x \in \Z^3 : \sum x_i \equiv 0 \pmod 2\}$ has $\max_{i<j}|x_i \pm x_j| \ge 2$ (attained at $\pm e_i \pm e_j$), so $\lambda_1(K_{\mathrm{RD}}, D_3) = 2$, while every nonzero $y \in D_3^* = \Z^3 \cup (\Z^3 + (\frac{1}{2},\frac{1}{2},\frac{1}{2}))$ satisfies $\max(\|y\|_\infty, \frac{1}{2}\|y\|_1) \ge \frac{3}{4}$ (attained at $(\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2})$), giving $\lambda_1(K_{\mathrm{RD}}, D_3)\,\lambda_1(K_{\mathrm{RD}}^\circ, D_3^*) = 2 \cdot \frac{3}{4} = \frac{3}{2}$. Sitting at the unique 3D Mahler minimum $\mathcal{P}(C_3) = \frac{32}{3}$~\cite{IriyehShibata2020}, the cube--octahedron pair strictly exceeds this benchmark at $\vphi \approx 1.618034$.
+
+\begin{proposition}[Maximal Hollowness and Inner Facet Rigidity of $(C_3, \Lambda_\vphi)$]\label{prop:rigidity}
+For the Golden-Ratio lattice $\Lambda_\vphi$, $C_3$ is a maximal origin-symmetric $\Lambda_\vphi$-free body (every one of its six facets contains two points of $\Lambda_\vphi$ in its strict relative interior). Moreover, for any origin-symmetric convex body $K \subset C_3$ preserving $\lambda_1(K, \Lambda_\vphi) = 1$, one has $\lambda_1(K, \Lambda_\vphi)\,\lambda_1(K^\circ, \Lambda_\vphi^*) \le \vphi$.
+\end{proposition}
+
+\begin{proof}
+In \Cref{tab:contacts}, each of the six facets $\{x_r = \pm 1\}$ of $C_3$ contains two distinct contacts of $\Lambda_\vphi$ whose non-active coordinates lie in $\{0, \pm \vphi^{-1}, \pm \vphi^{-2}\} \subset (-1, 1)$, hence in the strict relative interior of the facet. Any strictly larger symmetric convex body $K' \supsetneq C_3$ therefore contains a contact point in its interior, forcing $\lambda_1(K', \Lambda_\vphi) < 1$ (maximal hollowness). Conversely, if $K \subset C_3$ with $\lambda_1(K, \Lambda_\vphi) = 1$, polarity reverses inclusion to $K^\circ \supset O_3$, whence $\lambda_1(K^\circ, \Lambda_\vphi^*) \le \lambda_1(O_3, \Lambda_\vphi^*) = \vphi$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Mahler volume $\mathcal{P}(K) = \vol(K)\vol(K^\circ)$, Minkowski upper bound $(64/\mathcal{P}(K))^{1/3}$, and polar transference comparison across classical 3D origin-symmetric benchmark pairs.}
+\label{tab:3d-bench}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+3D Origin-Symmetric Polar Pair $(K, K^\circ)$ & Exact $\mathcal{P}(K)$ & Minkowski $(64/\mathcal{P})^{1/3}$ & $\llconst(K)$ \\
+\midrule
+Cube / Octahedron ($C_3 / O_3$) & $32/3 \approx 10.6667$ & $6^{1/3} \approx 1.8171$ & $\mathbf{\vphi \approx 1.6180}$ (Thm.~\ref{thm:main}) \\
+Hexagonal prism / bipyramid ($H_6 \times [-1,1]$) & $12$ & $(16/3)^{1/3} \approx 1.7472$ & open ($\le 1.7472$) \\
+Cylinder / double cone ($B_2^2 \times [-1,1]$) & $4\pi^2/3 \approx 13.1595$ & $(48/\pi^2)^{1/3} \approx 1.6943$ & open ($\le 1.6943$) \\
+Rhombic dodecahedron / cuboctahedron & $40/3 \approx 13.3333$ & $(24/5)^{1/3} \approx 1.6869$ & $\ge 3/2 = 1.5000$ ($A_3/A_3^*$) \\
+Regular dodecahedron / icosahedron & $\frac{80(5-2\sqrt{5})}{3} \approx 14.0764$ & $1.6566$ & open ($\le 1.6566$) \\
+\midrule
+\emph{Mahler exclusion threshold} & $64/\vphi^3 \approx 15.1084$ & $\vphi \approx 1.6180$ & $\mathcal{P} > 64/\vphi^3 \Rightarrow \llconst < \vphi$ \\
+\midrule
+Euclidean ball ($B_2^3$) & $16\pi^2/9 \approx 17.5460$ & $(36/\pi^2)^{1/3} \approx 1.5393$ & $\sqrt{3/2} \approx 1.2247$~\cite{ConwaySloane1994} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Verification Trust Boundary and Open Problems}
+We state our verification boundary transparently: the Lean~4.36.0 kernel formally verifies all 24 core theorems in \Cref{tab:lean} (including the exact 2D and 3D lower bounds, Minkowski 3D index arithmetic, Bell-5 exhaustiveness, all 5 residual sign normalizations, \texttt{PRIM} linear independence, general $n$D multilinear and separately-concave corner soundness, all 48 orbit maps, and all 18 unscaled 9D Farkas certificates on $\|\delta\|_\infty \le 3/128$). The global replay of the 9,785,529-leaf dyadic binary tree is verified identically by \emph{two independent zero-float implementations}---standalone C11 \texttt{\_\_int128} (\path{src/verify_exact_c99.c}) and compiled arbitrary-precision Lean~4 \texttt{Int} (\path{lean/VerifyCerts.lean})---with Mode-2 additionally cross-checked in pure Python \texttt{int}. Formally replaying all 9.79 million leaves inside the Lean~4 kernel itself (via compiled byte-stream reflection) remains future work.
+
+We close with three concrete open problems:
+\begin{conjecture}[Universal 3D Polar Transference]\label{conj:ll3}
+For every origin-symmetric convex body $K \subset \R^3$, $\llconst(K) \le \vphi = \frac{1+\sqrt{5}}{2}$, with equality if and only if $K$ is an affine image of $C_3$ or $O_3$.
+\end{conjecture}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact 4D Cube--Cross-Polytope Constant $\llconst(C_4)$:} Having proved $\llconst(C_1)=1$, $\llconst(C_2)=\frac{1+\sqrt{2}}{2}$, and $\llconst(C_3)=\frac{1+\sqrt{5}}{2}$, determine $\llconst(C_4)$ and its extremal lattice.
+\item \textbf{Algebraic Degree of $\llconst(C_d)$:} Does $\llconst(C_d)$ always belong to a real algebraic number field of bounded degree, or do higher-degree algebraic extremizers appear for $d \ge 4$?
+\item \textbf{Closing the Bracket $\vphi \le \llconst(3) \le 6^{1/3}$:} Tighten \Cref{cor:ll3} for low-Mahler-volume bodies ($\frac{32}{3} < \mathcal{P}(K) \le 64/\vphi^3$), starting with prisms ($H_6 \times [-1,1]$, $B_2^2 \times [-1,1]$) and the rhombic dodecahedron.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+All source code, the 3.49~MB compressed exact certificate archive (\path{certs/all_10_exact_certs.tar.xz}), SHA-256 manifest, 18-face 9D Farkas JSON, standalone zero-float C11, Lean~4, and Python verifiers, adversarial \texttt{pytest} suite, and standalone \texttt{Init}-only Lean~4.36.0 formalization are publicly archived under the MIT License at \url{https://github.com/lluiseriksson/cube-octahedron-exact-transference}.
+
+\appendix
+\section{Complete Exact 18-Face 9D Rational Farkas Certificates}\label{app:farkas}
+
+For complete self-contained hand-verifiability from the manuscript alone, \Cref{tab:farkas-weights} lists the exact nonnegative integer numerators $\tilde{\lambda}_1,\dots,\tilde{\lambda}_6$ and $\tilde{\mu}_1,\dots,\tilde{\mu}_6$ (common denominator $1024$, so $\lambda_i = \tilde{\lambda}_i/1024$ and $\mu_j = \tilde{\mu}_j/1024$) for all 18 faces of $\|\delta\|_\infty \le r_0 = \frac{3}{128}$ in \Cref{thm:farkas}. The six primal constraints are ordered as $z^{(1)} = (0,0,1)$ (row~0, sign~$-1$), $z^{(2)} = (0,1,-1)$ (row~2, sign~$-1$), $z^{(3)} = (0,1,0)$ (row~1, sign~$+1$), $z^{(4)} = (1,-1,1)$ (row~2, sign~$+1$), $z^{(5)} = (1,0,0)$ (row~0, sign~$+1$), and $z^{(6)} = (1,0,1)$ (row~1, sign~$+1$). The six dual constraints are ordered as $w^{(1)} = (0,0,1)$ (signs $(-1,1,1)$), $w^{(2)} = (0,1,0)$ (signs $(-1,1,-1)$), $w^{(3)} = (0,1,1)$ (signs $(-1,1,1)$), $w^{(4)} = (1,-1,-1)$ (signs $(1,-1,1)$), $w^{(5)} = (1,0,-1)$ (signs $(1,1,-1)$), and $w^{(6)} = (1,1,0)$ (signs $(1,1,-1)$).
+
+\begin{table}[h]
+\centering
+\caption{Complete exact rational Farkas certificate weights ($\lambda_i = \tilde{\lambda}_i / 1024$, $\mu_j = \tilde{\mu}_j / 1024$) for all 18 faces of $\|\delta\|_\infty \le 3/128$ (\texttt{certs/farkas\_18\_faces\_9d.json}, SHA-256 \texttt{9d6d26c396...}).}
+\label{tab:farkas-weights}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}crrrrrr@{\hspace{1.4em}}rrrrrr@{}}
+\toprule
+Face & $\tilde{\lambda}_1$ & $\tilde{\lambda}_2$ & $\tilde{\lambda}_3$ & $\tilde{\lambda}_4$ & $\tilde{\lambda}_5$ & $\tilde{\lambda}_6$ &
+$\tilde{\mu}_1$ & $\tilde{\mu}_2$ & $\tilde{\mu}_3$ & $\tilde{\mu}_4$ & $\tilde{\mu}_5$ & $\tilde{\mu}_6$ \\
+\midrule
+$\delta_{0,0}+$ & 1657 & 1657 & 1024 &    0 &    0 &  633 &   0 &  316 &  828 & 512 & 1340 &   0 \\
+$\delta_{0,0}-$ &    0 &    0 &    0 &    0 & 1024 &    0 &   0 &    0 &    0 &   0 &    0 &   0 \\
+$\delta_{0,1}+$ & 2048 & 1657 & 1024 &    0 &  633 &  633 &   0 &  512 &  828 &   0 & 1340 &   0 \\
+$\delta_{0,1}-$ &    0 &  175 &  339 &  227 &  486 &   73 &  68 &    0 &  138 & 622 &    0 &  73 \\
+$\delta_{0,2}+$ & 1024 &    0 &    0 &    0 &    0 &    0 &   0 &    0 &    0 &   0 &    0 &   0 \\
+$\delta_{0,2}-$ &    0 &  633 & 1024 &  391 &    0 &  633 &   0 &  512 &  828 &   0 &  196 & 316 \\
+$\delta_{1,0}+$ & 1024 &  633 & 1657 &  391 &    0 &    0 &   0 &  512 &  828 &   0 &    0 & 828 \\
+$\delta_{1,0}-$ & 1657 & 1024 & 1024 &  633 &    0 & 1657 &   0 &  828 & 1340 &   0 &  512 &   0 \\
+$\delta_{1,1}+$ & 1024 &  633 &    0 &  391 &    0 &  633 &   0 &  512 &  828 &   0 &  196 & 316 \\
+$\delta_{1,1}-$ &    0 &    0 & 1024 &    0 &    0 &    0 &   0 &    0 &    0 &   0 &    0 &   0 \\
+$\delta_{1,2}+$ & 1657 & 1024 & 1024 &  633 &    0 &    0 &   0 &  828 & 1340 &   0 &  512 &   0 \\
+$\delta_{1,2}-$ &  118 &  163 &  691 &    0 &  180 &  399 &  14 &    0 &    0 &  82 &    0 & 478 \\
+$\delta_{2,0}+$ & 1024 & 2681 & 1657 &    0 &  633 &    0 & 512 & 1340 &  316 &   0 &  828 &   0 \\
+$\delta_{2,0}-$ & 1024 &    0 &  633 & 1024 &  633 &  391 &   0 &  196 &  512 & 316 &  828 &   0 \\
+$\delta_{2,1}+$ &  202 &  691 &  118 &  399 &    0 &  180 & 478 &    0 &    0 &  14 &    0 &  82 \\
+$\delta_{2,1}-$ & 1024 &    0 & 1657 &  633 &  633 &    0 &   0 & 1340 &  512 &   0 &  828 &   0 \\
+$\delta_{2,2}+$ &  339 &    0 &  175 &  147 &   73 &  227 & 622 &    0 &    0 &  73 &  138 &  68 \\
+$\delta_{2,2}-$ & 1024 & 2048 & 1657 &  633 &  633 &    0 &   0 & 1340 &  512 &   0 &  828 &   0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small
+\begin{thebibliography}{9}
+
+\bibitem{ACMS2021}
+G.~Averkov, G.~Codenotti, A.~Macchia, and F.~Santos,
+\emph{A local maximizer for lattice width of 3-dimensional hollow bodies},
+Discrete Appl.\ Math.\ \textbf{304} (2021), 160--179
+(\texttt{arXiv:1907.06199}).
+
+\bibitem{Banaszczyk1993}
+W.~Banaszczyk,
+\emph{New bounds in some transference theorems in the geometry of numbers},
+Math.\ Ann.\ \textbf{296} (1993), 625--635.
+
+\bibitem{Banaszczyk1996}
+W.~Banaszczyk,
+\emph{Inequalities for convex bodies and polar reciprocal lattices in $\R^n$ II: Application of $K$-convexity},
+Discrete Comput.\ Geom.\ \textbf{16} (1996), 305--311.
+
+\bibitem{BergeMartinet1989}
+A.-M.~Berg\'e and J.~Martinet,
+\emph{Sur un probl\`eme de dualit\'e li\'e aux sph\`eres en g\'eom\'etrie des nombres},
+J.\ Number Theory \textbf{32} (1989), 14--42.
+
+\bibitem{CodenottiSantos2020}
+G.~Codenotti and F.~Santos,
+\emph{Hollow polytopes of large width},
+Proc.\ Lond.\ Math.\ Soc.\ \textbf{120} (2020), 71--96
+(\texttt{arXiv:1812.00916}).
+
+\bibitem{ConwaySloane1994}
+J.~H.~Conway and N.~J.~A.~Sloane,
+\emph{On lattices equivalent to their duals},
+J.\ Number Theory \textbf{48} (1994), 373--382.
+
+\bibitem{IriyehShibata2020}
+H.~Iriyeh and M.~Shibata,
+\emph{Symmetric Mahler's conjecture for the volume product in the three dimensional case},
+Duke Math.\ J.\ \textbf{169} (2020), no.~6, 1077--1134
+(\texttt{arXiv:1706.01749}).
+
+\bibitem{Mahler1939}
+K.~Mahler,
+\emph{Ein \"Ubertragungsprinzip f\"ur konvexe K\"orper},
+\v{C}asopis P\v{e}st.\ Mat.\ Fys.\ \textbf{68} (1939), 93--102.
+
+\bibitem{Minkowski1896}
+H.~Minkowski,
+\emph{Geometrie der Zahlen},
+Teubner, Leipzig, 1896.
+
+\end{thebibliography}
+}
+
+\end{document}
