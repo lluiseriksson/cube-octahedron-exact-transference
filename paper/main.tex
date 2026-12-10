@@ -68,7 +68,7 @@ A_\vphi \;=\;
 \end{pmatrix},
 \qquad \det(A_\vphi) \;=\; \sqrt{5} - 1 \;=\; 2\vphi^{-1}.
 \]
-The extremizer $\Lambda_\vphi$ achieves $\lambda_1(C_3, \Lambda_\vphi) = 1$ with 12 primal contacts in the strict relative interiors of the six facets of $C_3$ (six of which are vertices of a regular icosahedron inscribed in $C_3$) and $\lambda_1(O_3, \Lambda_\vphi^*) = \vphi$ with 12 dual contacts on $\partial(\vphi O_3)$ enjoying an exact $C_3$ cyclic symmetry. We also give a complete self-contained proof of the 2D companion $\llconst(C_2) = (1+\sqrt{2})/2$ via the Silver-Ratio lattice, completing the quadratic progression $\llconst(C_d) \in \{1,\, (1+\sqrt{2})/2,\, (1+\sqrt{5})/2\}$ for $d = 1, 2, 3$. Combined with Minkowski's first theorem and the 3D Mahler volume theorem of Iriyeh and Shibata (2020), our result establishes the tight universal 3D bracket
+The extremizer $\Lambda_\vphi$ achieves $\lambda_1(C_3, \Lambda_\vphi) = 1$ with 12 primal contacts in the strict relative interiors of the six facets of $C_3$ (six of which are vertices of a regular icosahedron inscribed in $C_3$) and $\lambda_1(O_3, \Lambda_\vphi^*) = \vphi$ with 12 dual contacts on $\partial(\vphi O_3)$ enjoying an exact $\Z/3\Z$ cyclic symmetry. We also give a complete self-contained proof of the 2D companion $\llconst(C_2) = (1+\sqrt{2})/2$ via the Silver-Ratio lattice, completing the quadratic progression $\llconst(C_d) \in \{1,\, (1+\sqrt{2})/2,\, (1+\sqrt{5})/2\}$ for $d = 1, 2, 3$. Combined with Minkowski's first theorem and the 3D Mahler volume theorem of Iriyeh and Shibata (2020), our result establishes the explicit universal 3D bracket
 \[
 \vphi \;\approx\; 1.618034 \;\le\; \llconst(3) \;\le\; 6^{1/3} \;\approx\; 1.817121,
 \]
@@ -169,16 +169,16 @@ Our proof of \Cref{thm:main} proceeds through five elementary, machine-verifiabl
 Let $\vphi = \frac{1+\sqrt{5}}{2}$, so $\vphi^2 = \vphi + 1$, $\vphi^{-1} = \vphi - 1 = \frac{\sqrt{5}-1}{2}$, and $\vphi^{-2} = 2 - \vphi = \frac{3-\sqrt{5}}{2}$. All entries of $A_\vphi$, its cofactor matrix $\cof(A_\vphi)$, and its inverse $A_\vphi^{-1}$ lie in $\Q(\sqrt{5})$.
 
 \begin{lemma}[Exact Algebraic Structure of $A_\vphi$]\label{lem:aphi-algebra}
-For $A_\vphi$ in \eqref{eq:Aphi}, we have $\det(A_\vphi) = \sqrt{5} - 1 = 2\vphi^{-1} > 0$, and
+For $A_\vphi$ in \eqref{eq:Aphi}, we have $\det(A_\vphi) = \sqrt{5} - 1 = 2\vphi^{-1} > 0$, and the scaled inverse and dual basis matrices are
 \begin{equation}\label{eq:Aphi-inv}
-A_\vphi^{-1} \;=\; \frac{1}{2}
+2A_\vphi^{-1} \;=\;
 \begin{pmatrix}
 2\vphi^{-1} & 2\vphi^{-1} & 2\vphi^{-1} \\
 -\vphi^{-1} & 1 & -\vphi \\
 -\vphi^{-2} & \vphi^{-1} & \sqrt{5}
 \end{pmatrix},
 \qquad
-A_\vphi^{-T} \;=\; \frac{1}{2}
+2A_\vphi^{-T} \;=\;
 \begin{pmatrix}
 2\vphi^{-1} & -\vphi^{-1} & -\vphi^{-2} \\
 2\vphi^{-1} & 1 & \vphi^{-1} \\
@@ -188,7 +188,7 @@ A_\vphi^{-T} \;=\; \frac{1}{2}
 \end{lemma}
 
 \begin{proof}
-Direct multiplication over $\Z[\sqrt{5}]$ verifies $(2A_\vphi)\cdot \cof(2A_\vphi)^T = 8(\sqrt{5}-1) I_3$, whence $\det(A_\vphi) = \sqrt{5} - 1$ and $A_\vphi^{-1} = \cof(A_\vphi)^T / (\sqrt{5}-1)$ equals \eqref{eq:Aphi-inv}. Both identities are kernel-verified in Lean~4.36.0 (\texttt{det\_twoAphi\_exact}, \texttt{adjugate\_twoAphi\_exact}). Furthermore, letting $R = \begin{psmallmatrix}0&0&1\\1&0&0\\0&1&0\end{psmallmatrix} \in \Oh$ be the cyclic coordinate shift $(x_1, x_2, x_3) \mapsto (x_3, x_1, x_2)$, direct multiplication confirms $R A_\vphi = A_\vphi U_R$ with $U_R = \begin{psmallmatrix}1&0&0\\0&-1&-1\\1&1&0\end{psmallmatrix} \in \mathrm{SL}_3(\Z)$ ($R^3 = U_R^3 = I_3$), proving that $\Lambda_\vphi$ and $\Lambda_\vphi^*$ are strictly invariant under the cyclic group $C_3 = \langle R \rangle \subset \Oh$.
+Direct multiplication over $\Z[\sqrt{5}]$ verifies $(2A_\vphi)\cdot \cof(2A_\vphi)^T = 8(\sqrt{5}-1) I_3$, whence $\det(A_\vphi) = \sqrt{5} - 1$ and $A_\vphi^{-1} = \cof(A_\vphi)^T / (\sqrt{5}-1)$ equals \eqref{eq:Aphi-inv}. Both identities are kernel-verified in Lean~4.36.0 (\texttt{det\_twoAphi\_exact}, \texttt{adjugate\_twoAphi\_exact}). Furthermore, letting $R = \begin{psmallmatrix}0&0&1\\1&0&0\\0&1&0\end{psmallmatrix} \in \Oh$ be the cyclic coordinate shift $(x_1, x_2, x_3) \mapsto (x_3, x_1, x_2)$, direct multiplication confirms $R A_\vphi = A_\vphi U_R$ with $U_R = \begin{psmallmatrix}1&0&0\\0&-1&-1\\1&1&0\end{psmallmatrix} \in \mathrm{SL}_3(\Z)$ ($R^3 = U_R^3 = I_3$), proving that $\Lambda_\vphi$ and $\Lambda_\vphi^*$ are strictly invariant under the cyclic group $\Z/3\Z \cong \langle R \rangle \subset \Oh$.
 \end{proof}
 
 \begin{proposition}[Exact 3D Lower Bound $\llconst(C_3) \ge \vphi$]\label{prop:3d-lb}
@@ -216,12 +216,12 @@ since $(3\sqrt{5})^2 = 45 < 49 = 7^2$ and $5 < 9$. Because $z_i \in \Z$, we conc
 \]
 since every entry of $A_\vphi$ has absolute value at most $1$. Thus $w \in \{-1,0,1\}^3 \setminus \{0\}$.
 
-\emph{Exhaustive finite check.} Evaluating $\|A_\vphi z\|_\infty$ and $\|A_\vphi^{-T} w\|_1$ over all $13$ antipodal pairs in $\{-1,0,1\}^3 \setminus \{0\}$ in exact $\Q(\sqrt{5})$ arithmetic (kernel-verified in Lean~4.36.0 as \texttt{golden\_3d\_lower\_bound}) yields $\|A_\vphi z\|_\infty \ge 1$ and $\|A_\vphi^{-T} w\|_1 \ge \vphi$ for every nonzero integer vector, with equality at precisely the six primal pairs and six dual pairs listed in \Cref{tab:contacts}. By the $C_3$ invariance $R A_\vphi = A_\vphi U_R$ proved in \Cref{lem:aphi-algebra}, both contact sets decompose into two $C_3$-orbits. In particular, the first primal orbit $\pm(1,\vphi^{-1},0), \pm(0,1,\vphi^{-1}), \pm(\vphi^{-1},0,1)$ is a subset of the 12 vertices $\pm(1,\pm\vphi^{-1},0), \pm(0,1,\pm\vphi^{-1}), \pm(\pm\vphi^{-1},0,1)$ of a regular icosahedron inscribed in $C_3$ (every adjacent pair lies at squared Euclidean distance $1 + (1-\vphi^{-1})^2 + \vphi^{-2} = 4\vphi^{-2} = (2\vphi^{-1})^2$).
+\emph{Exhaustive finite check.} Evaluating $\|A_\vphi z\|_\infty$ and $\|A_\vphi^{-T} w\|_1$ over all $13$ antipodal pairs in $\{-1,0,1\}^3 \setminus \{0\}$ in exact $\Q(\sqrt{5})$ arithmetic (kernel-verified in Lean~4.36.0 as \texttt{golden\_3d\_lower\_bound}) yields $\|A_\vphi z\|_\infty \ge 1$ and $\|A_\vphi^{-T} w\|_1 \ge \vphi$ for every nonzero integer vector, with equality at precisely the six primal pairs and six dual pairs listed in \Cref{tab:contacts}. By the $\Z/3\Z$ invariance $R A_\vphi = A_\vphi U_R$ proved in \Cref{lem:aphi-algebra}, both contact sets decompose into two cyclic orbits of size~3. In particular, the first primal orbit $\pm(1,\vphi^{-1},0), \pm(0,1,\vphi^{-1}), \pm(\vphi^{-1},0,1)$ is a subset of the 12 vertices $\pm(1,\pm\vphi^{-1},0), \pm(0,1,\pm\vphi^{-1}), \pm(\pm\vphi^{-1},0,1)$ of a regular icosahedron inscribed in $C_3$ (every adjacent pair lies at squared Euclidean distance $1 + (1-\vphi^{-1})^2 + \vphi^{-2} = 4\vphi^{-2} = (2\vphi^{-1})^2$).
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{Exact $\Q(\sqrt{5})$ coordinates of all 6 antipodal primal contact pairs ($\|A_\vphi z\|_\infty = 1$) and all 6 antipodal dual contact pairs ($\|A_\vphi^{-T} w\|_1 = \vphi$) of the Golden-Ratio lattice $\Lambda_\vphi$. Both contact sets partition into two $C_3$-cyclic orbits; the first primal orbit $\pm(1,\vphi^{-1},0)$ consists of 6 vertices of a regular icosahedron inscribed in $C_3$, and all 12 primal contacts lie in the strict relative interiors of the six facets of $C_3$ (two per facet).}
+\caption{Exact $\Q(\sqrt{5})$ coordinates of all 6 antipodal primal contact pairs ($\|A_\vphi z\|_\infty = 1$) and all 6 antipodal dual contact pairs ($\|A_\vphi^{-T} w\|_1 = \vphi$) of the Golden-Ratio lattice $\Lambda_\vphi$. Both contact sets partition into two $\Z/3\Z$-cyclic orbits; the first primal orbit $\pm(1,\vphi^{-1},0)$ consists of 6 vertices of a regular icosahedron inscribed in $C_3$, and all 12 primal contacts lie in the strict relative interiors of the six facets of $C_3$ (two per facet).}
 \label{tab:contacts}
 \small
 \begin{tabular}{@{}clcl@{}}
@@ -586,7 +586,7 @@ Theorem Identifier & Mathematical Content & Axioms \\
 \section{General 3D Polar Transference, Trust Boundary, and Open Problems}\label{sec:discussion}
 
 \subsection{Mahler-Volume Comparison and Facet Rigidity around \texorpdfstring{$(C_3, \Lambda_\vphi)$}{(C3, Lambda\_phi)}}
-\Cref{cor:ll3} connects our exact determination $\llconst(C_3) = \vphi$ directly to the 3D Mahler volume landscape (\Cref{tab:3d-bench}). Every body whose Mahler volume exceeds $64/\vphi^3 = 64\sqrt{5}-128 \approx 15.10835$---including the Euclidean ball $B_2^3$ ($\mathcal{P} = 16\pi^2/9 \approx 17.546$) and all bodies within $13.9\%$ of the Blaschke--Santal\'o maximum---is rigorously ruled out from attaining $\vphi$ by \eqref{eq:mink-mahler} alone. Among low-Mahler-volume benchmark bodies, the rhombic dodecahedron $K_{\mathrm{RD}} = \{x \in \R^3 : |x_i \pm x_j| \le 1\ (i < j)\}$ (polar to the cuboctahedron $K_{\mathrm{RD}}^\circ = \operatorname{conv}\{\pm e_i \pm e_j\}$, with gauge $\|y\|_{K_{\mathrm{RD}}^\circ} = \max(\|y\|_\infty, \frac{1}{2}\|y\|_1)$) attains $\llconst(K_{\mathrm{RD}}) \ge \frac{3}{2}$ on the FCC/BCC pair $(D_3, D_3^*)$ (isometric to $A_3/A_3^*$): every nonzero $x \in D_3 = \{x \in \Z^3 : \sum x_i \equiv 0 \pmod 2\}$ has $\max_{i<j}|x_i \pm x_j| \ge 2$ (attained at $\pm e_i \pm e_j$), so $\lambda_1(K_{\mathrm{RD}}, D_3) = 2$, while every nonzero $y \in D_3^* = \Z^3 \cup (\Z^3 + (\frac{1}{2},\frac{1}{2},\frac{1}{2}))$ satisfies $\max(\|y\|_\infty, \frac{1}{2}\|y\|_1) \ge \frac{3}{4}$ (attained at $(\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2})$), giving $\lambda_1(K_{\mathrm{RD}}, D_3)\,\lambda_1(K_{\mathrm{RD}}^\circ, D_3^*) = 2 \cdot \frac{3}{4} = \frac{3}{2}$. Sitting at the unique 3D Mahler minimum $\mathcal{P}(C_3) = \frac{32}{3}$~\cite{IriyehShibata2020}, the cube--octahedron pair strictly exceeds this benchmark at $\vphi \approx 1.618034$.
+\Cref{cor:ll3} connects our exact determination $\llconst(C_3) = \vphi$ directly to the 3D Mahler volume landscape (\Cref{tab:3d-bench}). Every body whose Mahler volume exceeds $64/\vphi^3 = 64\sqrt{5}-128 \approx 15.10835$---including the Euclidean ball $B_2^3$ ($\mathcal{P} = 16\pi^2/9 \approx 17.546$) and all bodies within $13.9\%$ of the Blaschke--Santal\'o maximum---is rigorously ruled out from attaining $\vphi$ by \eqref{eq:mink-mahler} alone. Among low-Mahler-volume benchmark bodies, the rhombic dodecahedron $K_{\mathrm{RD}} = \{x \in \R^3 : |x_i \pm x_j| \le 1\ (i < j)\}$ (polar to the cuboctahedron $K_{\mathrm{RD}}^\circ = \operatorname{conv}\{\pm e_i \pm e_j\}$, with gauge $\|y\|_{K_{\mathrm{RD}}^\circ} = \max(\|y\|_\infty, \frac{1}{2}\|y\|_1)$) attains $\llconst(K_{\mathrm{RD}}) \ge \frac{3}{2}$ on the FCC/BCC pair $(D_3, D_3^*)$ (isometric to $A_3/A_3^*$): every nonzero $x = (x_1, x_2, x_3) \in D_3 = \{x \in \Z^3 : x_1 + x_2 + x_3 \equiv 0 \pmod 2\}$ has $\max_{i<j}|x_i \pm x_j| \ge 2$ (attained at $\pm e_i \pm e_j$), so $\lambda_1(K_{\mathrm{RD}}, D_3) = 2$, while every nonzero $y \in D_3^* = \Z^3 \cup (\Z^3 + (\frac{1}{2},\frac{1}{2},\frac{1}{2}))$ satisfies $\max(\|y\|_\infty, \frac{1}{2}\|y\|_1) \ge \frac{3}{4}$ (attained at $(\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2})$), giving $\lambda_1(K_{\mathrm{RD}}, D_3)\,\lambda_1(K_{\mathrm{RD}}^\circ, D_3^*) = 2 \cdot \frac{3}{4} = \frac{3}{2}$. Sitting at the unique 3D Mahler minimum $\mathcal{P}(C_3) = \frac{32}{3}$~\cite{IriyehShibata2020}, the cube--octahedron pair strictly exceeds this benchmark at $\vphi \approx 1.618034$.
 
 \begin{proposition}[Maximal Hollowness and Inner Facet Rigidity of $(C_3, \Lambda_\vphi)$]\label{prop:rigidity}
 For the Golden-Ratio lattice $\Lambda_\vphi$, $C_3$ is a maximal origin-symmetric $\Lambda_\vphi$-free body (every one of its six facets contains two points of $\Lambda_\vphi$ in its strict relative interior). Moreover, for any origin-symmetric convex body $K \subset C_3$ preserving $\lambda_1(K, \Lambda_\vphi) = 1$, one has $\lambda_1(K, \Lambda_\vphi)\,\lambda_1(K^\circ, \Lambda_\vphi^*) \le \vphi$.
