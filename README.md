@@ -52,4 +52,4 @@ make verify-lean
 
 ## License
 
-Released under the [MIT License](LICENSE). Author: Lluís Eriksson (ORCID: [0009-0006-7452-2409](https://orcid.org/0009-0006-7452-2409)).
+Released under the [MIT License](LICENSE). Author: Lluís Eriksson (`airr.science`).
